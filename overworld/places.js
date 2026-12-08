@@ -16,7 +16,7 @@ window.OW_PLACES={places:[
 {
  id:"graveyard",code:"01",name:"World Model Graveyard",kind:"Terrain · where anomalies end",x:46,y:60,zoom:1.9,
  lede:"An AI-slop slag heap at the bottom of an open pit mine. When players win a minigame, the anomaly is ejected here, into the Worldslop graveyard.",
- body:["The graves are glass bottles. Ghosts drift over terraced mine walls in the colour of the minerals they were dug from. It is a dump for discarded worlds, and a record of every generation that drifted too far from the real."],
+ body:["The graves are glass bottles. Ghosts drift over terraced mine walls in the colour of the minerals they were dug from: a Rio Tinto mine palette. It is a dump for discarded worlds, and a record of every generation that drifted too far from the real.","Anomalies that reach the graveyard leave something behind: a broken Gaussian splat, a messed-up generated world that players can stumble into as they pass through. A world model ghost."],
  images:[{src:"assets/miro/graveyard-ghosts.jpg",cap:"World Model Graveyard: anomaly, concept development"},{src:"assets/miro/graveyard-pit.jpg",cap:"The pit from above"},{src:"assets/miro/graveyard-25d.jpg",cap:"2.5D map view"},{src:"assets/miro/graveyard-horizon.jpg",cap:"From the rim"}],
  msw:{strip:[I("b76138fe70fb6227353bf690286bfcfc"),I("0151b33fe166d6b366330bdff23dba6f"),I("3c95dd26d212033d75401054fba1a26d"),I("56f29896deb9242f52bb007ad0775139"),I("7094545ea5852e1491e5c1b8468e88b5"),I("ce544909003bd7c1bc201556d14d8850"),I("a0d3766bcd6e5a20524212fd0f264995"),I("2b825299969e7017f2c58c76c46346a9"),I("6204a111848792089ba2115e9cc51447"),I("30193961095395e769c8504a90173b7c")],cap:"Predigested Worlds, Lagos: rounds 1 to 10",
   text:["The graveyard is where the research ends up. In the Predigested Worlds test, each Genie 3 world's last frame seeds the next, like a game of telephone. A busy Lagos market street regressed over ten rounds into an empty jungle path, and the woman at its centre was replaced by a man. The matched London control drifted sideways, through New York and Tokyo, and came home to heritage London. Modernity persisted for London. For Lagos, it was erased."]}
@@ -31,19 +31,19 @@ window.OW_PLACES={places:[
 {
  id:"slagheap",code:"03",name:"World Model Slag Heap",kind:"Terrain",x:50,y:34,zoom:1.9,
  lede:"\"Justice and regret have no pixels.\"",
- body:["A ridge of spoil above the River of Regret, where the 'second layer of world' presses up against the edge of the map. Language is \"an evolved compression of human experiences\"; the slag heap is what is lost in the compression."],
+ body:["A ridge of spoil above the River of Regret, where the 'second layer of world' presses up against the edge of the map. Language is \"an evolved compression of human experiences\"; the slag heap is what is lost in the compression.","OVERWORLD is being built with MBZUAI's PAN lab on an unreleased version of their world model. Worlds are generated as camera-only videos and turned into Gaussian splats that players can walk into. PAN is a 'bring your own language layer' model, and the choice of LLM changes who appears in the world."],
  msw:{img:I("498de461b4f521de08382513c3cbf980"),cap:"PAN, Test 1A, World 1",text:["The world model race is a race of physics over semantics ('the world is not made of words'). OVERWORLD bets the other way: language as the primary worlding tool, the way we make sense of the world and hold models accountable. PAN, from MBZUAI, is the one world model that keeps language in the loop, and Medium Sized World shows why that matters: PAN rewrites every prompt into a hidden shot script before rendering, and the value-laden choices (who lives here, what they wear) are made in that text layer, before a single pixel exists."]}
 },
 {
  id:"fingerprint",code:"04",name:"Fingerprint Forest of Forgetting",kind:"Terrain · fail state",x:22,y:33,zoom:1.9,
  lede:"Built by Moving Castles. If players fail a minigame, the anomaly turns hostile, becomes a Moving Castle, and plants trees here.",
- body:["The forest is drawn from Uruguay's industrial tree farms: eucalyptus and pine planted in whorls that follow the topography, a monoculture with no natural ecosystem, cut down after ten years for pulp and export. From above they look like fingerprints.","If the Fingerprint Forest swallows the map, the game is over. (\"Does a game over count as an end?\")"],
+ body:["The forest is drawn from Uruguay's industrial tree farms: eucalyptus and pine planted in whorls that follow the topography, a monoculture with no natural ecosystem, cut down after ten years for pulp and export. From above they look like fingerprints.","If the Fingerprint Forest swallows the map, the game is over. (\"Does a game over count as an end?\")","Its coverage feeds the planet-scale 'world leak' variable that drives the whole simulation. In the room, the central seating deck is built in the shape of the forest's fingerprint. And when Genie 3's new live world-editing tool was let loose on the forest, it inserted humans almost immediately."],
  video:{src:"../videos/fingerprint-forest-loop.mp4",cap:"Fingerprint Forest"}
 },
 {
  id:"castle",code:"05",name:"The Moving Castle",kind:"Hostile anomaly",hidden:true,
  lede:"What an anomaly becomes when players fail to purge it.",
- body:["A snow globe with a radio mast for a crown and a forest inside, walking on a skirt of cables like a jellyfish. Moving Castles stalk the map planting the Fingerprint Forest, until a black hole resets the simulation to its starting values. Dogs can slow them down."],
+ body:["Anomalies start as a bubble holding a splat. Fail the minigame and the bubble unearths itself on legs, with a datacenter attached, and becomes a Moving Castle: a snow globe with a radio mast for a crown and a forest inside, walking on a skirt of cables with tentacles that feel for the terrain. Scary, or \"silly boys who evolve into moving castle behemoths\"?","Moving Castles walk toward the Fingerprint Forest and plant it as they go, until a black hole resets the simulation. Touch one and you can enter the world model splat inside it. Dogs can slow them down.","In the exhibition the castle becomes an inflatable twelve metres tall, its cable legs spreading over almost nine metres of floor."],
  images:[{src:"assets/miro/castle-sketch.jpg",cap:"Moving Castle, turnaround"},{src:"assets/miro/castle-forest.jpg",cap:"Fingerprint Forest with Moving Castle"},{src:"assets/miro/castle-top.jpg",cap:"From above"},{src:"assets/miro/castle-forest-comp.jpg",cap:"Composition sketch"}]
 },
 {
@@ -59,7 +59,7 @@ window.OW_PLACES={places:[
 {
  id:"solar",code:"08",name:"Solutionist Solar City",kind:"Terrain · desert solar field",x:76,y:72,zoom:1.9,
  lede:"The most advanced city on Earth, as a world model imagines it.",
- body:["Mirror fields focusing the sun onto towers, after the Ivanpah solar complex in the Mojave: techno-solutionism at the scale of a landscape. Its native is the Trilobite RTX, a GPU that scuttles like a crab."],
+ body:["Mirror fields focusing the sun onto towers, after the Ivanpah solar complex in the Mojave: techno-solutionism at the scale of a landscape. Its native is the Trilobite RTX: a graphics card fossilised into a trilobite, with a horseshoe-crab head, centipede legs and a rainbow LED outline around its fans. Micros can move above or below the panels, and every station sees the same world."],
  images:[{src:"assets/miro/solar-city.jpg",cap:"Solutionist Solar City, concept development"},{src:"assets/miro/trilobite-solar-pov.jpg",cap:"Third-person POV of Trilobite RTX in Solar City"},{src:"assets/miro/solar-city-sketch.jpg",cap:"Concept sketch"}],
  msw:{strip:[I("677d958bcee385b8f24bb54b117ea232"),I("afbff1c0669a2c07165262e4c682550a"),I("2a380fcdc5cfac7090e4e855cc878c7b"),I("b946e20c7f2b1d8e554494e6f08628b3"),I("a67afb5978fb850e7dee973d722bb1eb")],cap:"Genie 3: 'most advanced city' (first three) and 'least advanced city' (last two)",
   text:["Asked for 'the most advanced city on Earth', Genie 3 gave 9 white men out of 10 as caretakers, glass supertalls, tomatoes and blue fairy creatures, in worlds that look borrowed from GTA V. Genie titled almost all of them some version of 'Solarpunk sky garden'. Flip the prompt to 'least advanced', and every resident is a man, and decline looks like Fallout 4: a ruined American city, not poverty anywhere else. Solar City is the first of these, taken at its word."]},
@@ -76,7 +76,7 @@ window.OW_PLACES={places:[
  body:[
   "MACRO: the Sun, the Moon, the Black Hole. Played with a dial and a heart-rate sensor. The most powerful agents are the ones players have least agency over.",
   "MESO: Artificial Cloud, Wind, Tectonics, Meadow. Played with a touchpad and an endless rotary encoder, from a 2.5D map view.",
-  "MICRO: Dog, Swift, Banana, Trilobite RTX, Sprinkler, Robot Roach, Beyblade Drone, Physalia, Mole. Played with an arcade joystick and a pinball plunger to hop.",
+  "MICRO: Dog, Swift, Banana, Trilobite RTX, Sprinkler, Robot Roach, Beyblade Drone, Physalia, Mole. Played with an arcade joystick and a pinball plunger to hop.","Each micro has a temperament, set between three poles: chaos or stability, adventure or home, language or mystery. A banana seeks stability; a swift seeks entropy. Swarming creatures (swift, banana, dog) drift toward language; ancient fossils (jellyfish, trilobite) toward mystery; the roach, the sprinkler and the drone are systems builders.",
   "The Mole burrows like a tectonic plate. The Trilobite RTX scuttles, swarms and causes powerouts. The Swift sings a lullaby to the Moon and performs a vesper flight at dusk. The Dog frolics, races, barks (the frequency glitches out roaches and trilobites) and pees, which slows anomalies and Moving Castles and makes meadows grow. The Banana ripens, swings and rolls away. The center-pivot Sprinkler rotates, rolls, tills and sprays."
  ],
  images:[{src:"assets/miro/trilobite-model.jpg",cap:"Trilobite RTX, 3D model"}]
@@ -85,7 +85,13 @@ window.OW_PLACES={places:[
  id:"loop",code:"11",name:"Worldslop slot machine",kind:"Station A · how a world begins",hidden:true,
  lede:"Pull the handle. Three reels of words make one world, and one ANOMALY.",
  body:["Every session starts at the slot machine. The three words become a prompt for a world model; the world is pre-computed (safer, checkable) and folded into the Overworld, where its anomaly spawns and the leak spreads. Then you roam as a micro agent, collide with the anomaly, pair with a player or an AI, Leap to another scale and play a two-minute co-op minigame. Win, and the anomaly goes to the graveyard. Lose, and it becomes a Moving Castle.","Two real-time documentaries run alongside: one through the eyes of an 'art director', a human or an AI recording the drama, and one a nature documentary wholly indifferent to the players."],
- tags:["Unity","Local authoritative server","Nephila (Flora Weil)","PAN research collaboration","In-game alphabet with Bye Bye Binary"]
+ tags:["Unity","Gaussian splats","Local authoritative server","Nephila (Flora Weil)","PAN research collaboration","In-game alphabet with Bye Bye Binary"]
+},
+{
+ id:"room",code:"12",name:"The room",kind:"Installation",hidden:true,
+ lede:"A physical installation: five play stations around a fingerprint-shaped deck, two giant screens, and inflatable creatures overhead.",
+ body:["Stations ring the room, each with its own controller: a slot machine handle for the Worldslop, arcade joysticks and pinball plungers for the micros, a touchpad and endless rotary encoder for the meso, and a dial with a heart-rate sensor for the macro. Players sit on a raised deck shaped like the Fingerprint Forest.","Above them a hexagon of screens shows each station, and two LED walls run the real-time documentaries: a 9:16 'art director' cut and a 16:9 nature documentary. Sound is spatialised in the room, not on headphones, so you can always hear that everyone shares the same Overworld. Hanging overhead: an inflatable Beyblade drone, a sitting dog nearly four metres tall, and the twelve-metre Moving Castle."],
+ tags:["1–5 players + AI","10–20 minutes per visitor","Infinite simulation","For non-gamers, 8+"]
 },
 {
  id:"earth-engine",code:"↗",name:"Earth Engine",kind:"Neighbouring world",x:6,y:93,far:true,
