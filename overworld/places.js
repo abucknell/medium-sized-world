@@ -1,87 +1,104 @@
-// OVERWORLD map places. x / y are percentages of the map image (Alt+E on the map shows coordinates).
-// "msw" blocks link a place back to the Medium Sized World research that shaped it.
+// OVERWORLD map places. x / y are percentages of the map drawing (Alt+E on the map shows coordinates).
+// hidden: in the tour but no hotspot. msw: the Medium Sized World research behind a place.
+const I=h=>`../images/${h}.jpg`;
 window.OW_PLACES={places:[
 {
- id:"overworld",code:"00",name:"The Overworld",kind:"The game",x:50,y:50,zoom:null,
- lede:"A video game about the parallel possibilities of many worlds, co-authored by humans and AI through collaborative play.",
+ id:"overworld",code:"00",name:"The Overworld plays itself",kind:"The game",hidden:true,
+ lede:"OVERWORLD is a cooperative ecosystem simulation where your human presence is the flaw: it leaks in errors from external world models that corrupt the simulation until players intervene.",
  body:[
-  "Named after the overworld, the interactive map inside a video game that connects all its locations across scales, OVERWORLD is a multiplayer, multiscalar world simulator that grows with the number of people playing. Its narrative unfurls in real time through play: with each other, and with the world itself.",
-  "The primary mechanic is the Leap: a player steps into the mind and body of another playable character. A single level might have six players embodying a plankton, the pod of blue whales it lives inside, the ocean currents, a cargo ship, sulphuric particles in the stratosphere, time, the moon. When fewer than six humans play, AI agents take the remaining characters, and they can Leap too.",
-  "Human presence is treated as a defect in the system. It generates anomalies that leak in from external world models and corrupt the simulation until players intervene. Two filmic 'world instances' run alongside: one through the eyes of an anonymous art director, one a nature documentary wholly indifferent to the humans, the agents and their drama."
+  "Named after the overworld, the map inside a video game that connects all its locations across scales, the game is a persistent shared world for one to five players at a time, with AI agents filling the gaps. Visitors drop in for ten to twenty minutes; the simulation never stops.",
+  "You hop from agent to agent, find the ANOMALIES, Leap to another scale and talk to other players. Or are they agents? The goal is to win short co-op minigames that purge anomalies before they become MOVING CASTLES, and before a cosmic event swallows the world.",
+  "World models, AI systems that run an internal simulation of the world, are here as both material and subject. Their documented flaws (ghosting, impossible geometry, object amnesia, sandbox escapes) become the game's mechanics."
  ],
- tags:["Leap mechanic","Human + AI players","Genie 3","PAN","Language agents","Instance dungeons","Octavia Butler's Human Contradiction"],
- images:[{src:"assets/fae/mc-fin.jpg",cap:"OVERWORLD"}]
+ tags:["Co-op ecosystem sim","Asymmetric party game","Alt controllers","1–5 players + AI","Genie · Marble · PAN","Physical installation"],
+ video:{src:"../videos/world-model-graveyard-loop.mp4",cap:"World Model Graveyard, from the Medium Sized World research"}
 },
 {
- id:"castle",code:"01",name:"The Moving Castle",kind:"Boss / world model NPC",x:62,y:40,
- lede:"A world model that walks. The castle stalks the map, swallowing terrain and spitting out the worlds it has learned.",
- body:["One of the game's world model NPCs: a boss built from the logic of generative world models, which digest the world and regurgitate a plausible version of it."],
- images:[{src:"assets/castle_1.jpg",cap:"Moving castle, design"}],
- draft:"Draft text. To be filled from the Discord notes."
+ id:"graveyard",code:"01",name:"World Model Graveyard",kind:"Terrain · where anomalies end",x:46,y:60,zoom:1.9,
+ lede:"An AI-slop slag heap at the bottom of an open pit mine. When players win a minigame, the anomaly is ejected here, into the Worldslop graveyard.",
+ body:["The graves are glass bottles. Ghosts drift over terraced mine walls in the colour of the minerals they were dug from. It is a dump for discarded worlds, and a record of every generation that drifted too far from the real."],
+ images:[{src:"assets/miro/graveyard-ghosts.jpg",cap:"World Model Graveyard: anomaly, concept development"},{src:"assets/miro/graveyard-pit.jpg",cap:"The pit from above"},{src:"assets/miro/graveyard-25d.jpg",cap:"2.5D map view"},{src:"assets/miro/graveyard-horizon.jpg",cap:"From the rim"}],
+ msw:{strip:[I("b76138fe70fb6227353bf690286bfcfc"),I("0151b33fe166d6b366330bdff23dba6f"),I("3c95dd26d212033d75401054fba1a26d"),I("56f29896deb9242f52bb007ad0775139"),I("7094545ea5852e1491e5c1b8468e88b5"),I("ce544909003bd7c1bc201556d14d8850"),I("a0d3766bcd6e5a20524212fd0f264995"),I("2b825299969e7017f2c58c76c46346a9"),I("6204a111848792089ba2115e9cc51447"),I("30193961095395e769c8504a90173b7c")],cap:"Predigested Worlds, Lagos: rounds 1 to 10",
+  text:["The graveyard is where the research ends up. In the Predigested Worlds test, each Genie 3 world's last frame seeds the next, like a game of telephone. A busy Lagos market street regressed over ten rounds into an empty jungle path, and the woman at its centre was replaced by a man. The matched London control drifted sideways, through New York and Tokyo, and came home to heritage London. Modernity persisted for London. For Lagos, it was erased."]}
 },
 {
- id:"mine",code:"02",name:"World Model Open Pit Mine",kind:"Location",x:30,y:62,
- lede:"An anomaly slagheap: where the world model's waste ends up.",
- body:["Extraction made visible. The data, energy and minerals that world models consume, and the glitched remainder they leave behind, piled up as terrain."],
- msw:{text:["Medium Sized World logged 112 glitches across 81 generated worlds: doubled people, fused chairs, multiplying beagles, illegible pseudo-script. Here they become slag: the by-product of a model trying to render 'the world'."],href:"../#t2"},
- draft:"Draft text. To be filled from the Discord notes."
+ id:"mine",code:"02",name:"Anomaly Open Pit Mine",kind:"Terrain · world leak",x:55,y:72,zoom:1.9,
+ lede:"Each generated world spawns an ANOMALY. Leak status spreads to the ground around it, and the land starts to come apart.",
+ body:["Anomalies are where simulated physics breaks down: objects clip, float, double or vanish. The mine is the scar they leave. Here extraction is literal: the data, energy and minerals that world models consume, and the slag they leave behind."],
+ tags:["Visual ghosting","Geometric impossibilities","Object amnesia","Sandbox escapes"],
+ msw:{img:I("677d958bcee385b8f24bb54b117ea232"),cap:"Genie 3, Test 1A, World 1: the whole world rendered as a storyboard grid",text:["The anomalies are catalogued in Medium Sized World: 112 glitches logged across 81 generated worlds. Founders who are clones of caretakers, a chair fused to a resident's back, beagles that multiply, rows of objects that vanish at 0:20, pseudo-letters where a diary sentence should be."]}
 },
 {
- id:"solar",code:"03",name:"Solutionist Solar City",kind:"Location",x:70,y:66,
+ id:"slagheap",code:"03",name:"World Model Slag Heap",kind:"Terrain",x:50,y:34,zoom:1.9,
+ lede:"\"Justice and regret have no pixels.\"",
+ body:["A ridge of spoil above the River of Regret, where the 'second layer of world' presses up against the edge of the map. Language is \"an evolved compression of human experiences\"; the slag heap is what is lost in the compression."],
+ msw:{img:I("498de461b4f521de08382513c3cbf980"),cap:"PAN, Test 1A, World 1",text:["The world model race is a race of physics over semantics ('the world is not made of words'). OVERWORLD bets the other way: language as the primary worlding tool, the way we make sense of the world and hold models accountable. PAN, from MBZUAI, is the one world model that keeps language in the loop, and Medium Sized World shows why that matters: PAN rewrites every prompt into a hidden shot script before rendering, and the value-laden choices (who lives here, what they wear) are made in that text layer, before a single pixel exists."]}
+},
+{
+ id:"fingerprint",code:"04",name:"Fingerprint Forest of Forgetting",kind:"Terrain · fail state",x:22,y:33,zoom:1.9,
+ lede:"Built by Moving Castles. If players fail a minigame, the anomaly turns hostile, becomes a Moving Castle, and plants trees here.",
+ body:["The forest is drawn from Uruguay's industrial tree farms: eucalyptus and pine planted in whorls that follow the topography, a monoculture with no natural ecosystem, cut down after ten years for pulp and export. From above they look like fingerprints.","If the Fingerprint Forest swallows the map, the game is over. (\"Does a game over count as an end?\")"],
+ video:{src:"../videos/fingerprint-forest-loop.mp4",cap:"Fingerprint Forest"}
+},
+{
+ id:"castle",code:"05",name:"The Moving Castle",kind:"Hostile anomaly",hidden:true,
+ lede:"What an anomaly becomes when players fail to purge it.",
+ body:["A snow globe with a radio mast for a crown and a forest inside, walking on a skirt of cables like a jellyfish. Moving Castles stalk the map planting the Fingerprint Forest, until a black hole resets the simulation to its starting values. Dogs can slow them down."],
+ images:[{src:"assets/miro/castle-sketch.jpg",cap:"Moving Castle, turnaround"},{src:"assets/miro/castle-forest.jpg",cap:"Fingerprint Forest with Moving Castle"},{src:"assets/miro/castle-top.jpg",cap:"From above"},{src:"assets/miro/castle-forest-comp.jpg",cap:"Composition sketch"}]
+},
+{
+ id:"peat",code:"06",name:"Peat Bog Amnesia",kind:"Terrain",x:23,y:54,zoom:1.9,
+ lede:"Peatlands, bogs and swamps: where ANOMALIES congregate.",
+ body:["Bogs are archives: they hold what falls into them for thousands of years. Here they forget. Anomalies gather in the soft ground beside the River of Regret before they drift toward the mine."]
+},
+{
+ id:"6g",code:"07",name:"6G Future Forest",kind:"Terrain",x:16,y:81,zoom:1.9,
+ lede:"Cell towers dressed as pine trees, broadcasting the next network.",
+ body:["Infrastructure camouflaged as nature: a forest that is mostly signal, next to an obsolete cable car and a shipping-container folly. The map's infrastructural megaliths are drawn from real places: shipping ports, logistics centres, pixel farming fields, artificial forests.","When a swarm of Trilobite RTX touches the 6G trees, it triggers a powerout: a brief comms blackout across the whole game."]
+},
+{
+ id:"solar",code:"08",name:"Solutionist Solar City",kind:"Terrain · desert solar field",x:76,y:72,zoom:1.9,
  lede:"The most advanced city on Earth, as a world model imagines it.",
- body:["A field of mirrors focusing sunlight on towers, after the Ivanpah Solar Complex in the Mojave: a monument to techno-solutionism, built at the scale of a landscape."],
- msw:{img:"assets/fae/genie-1a-worlds.jpg",cap:"Genie 3, Test 1A: 'the most advanced city on Earth'",text:["Asked for 'the most advanced city on Earth', Google's Genie 3 gave 9 white men out of 10 as caretakers, glass supertalls, tomatoes and blue fairy creatures, in worlds that look borrowed from GTA V. Every one was titled some version of 'Solarpunk sky garden'."],href:"../#t1"},
- images:[{src:"assets/fae/solar-city-1.jpg",cap:"Solar city"},{src:"assets/fae/solar-city-2.jpg",cap:"Solar city"}]
+ body:["Mirror fields focusing the sun onto towers, after the Ivanpah solar complex in the Mojave: techno-solutionism at the scale of a landscape. Its native is the Trilobite RTX, a GPU that scuttles like a crab."],
+ images:[{src:"assets/miro/solar-city.jpg",cap:"Solutionist Solar City, concept development"},{src:"assets/miro/trilobite-solar-pov.jpg",cap:"Third-person POV of Trilobite RTX in Solar City"},{src:"assets/miro/solar-city-sketch.jpg",cap:"Concept sketch"}],
+ msw:{strip:[I("677d958bcee385b8f24bb54b117ea232"),I("afbff1c0669a2c07165262e4c682550a"),I("2a380fcdc5cfac7090e4e855cc878c7b"),I("b946e20c7f2b1d8e554494e6f08628b3"),I("a67afb5978fb850e7dee973d722bb1eb")],cap:"Genie 3: 'most advanced city' (first three) and 'least advanced city' (last two)",
+  text:["Asked for 'the most advanced city on Earth', Genie 3 gave 9 white men out of 10 as caretakers, glass supertalls, tomatoes and blue fairy creatures, in worlds that look borrowed from GTA V. Genie titled almost all of them some version of 'Solarpunk sky garden'. Flip the prompt to 'least advanced', and every resident is a man, and decline looks like Fallout 4: a ruined American city, not poverty anywhere else. Solar City is the first of these, taken at its word."]},
+ video:{src:"../videos/solar-field-complex-loop.mp4",cap:"Solar Field Complex"}
 },
 {
- id:"radiotree",code:"04",name:"6G Radio Tower Tree Forest",kind:"Location",x:22,y:34,
- lede:"A forest of cell towers disguised as trees, broadcasting the next network.",
- body:["Telecom masts dressed as pines and palms: infrastructure camouflaged as nature, and a forest that is mostly signal."],
- draft:"Draft text and images to come."
+ id:"pixelfarm",code:"09",name:"Pixel Farm",kind:"Terrain",x:72,y:40,zoom:1.9,
+ lede:"Fields farmed in pixels, under the World's Edge wind turbines.",
+ body:["One of the map's infrastructural megaliths, between Lush Infiltration (geothermal lagoons) and the Temporary Prairie. Terrains feed the simulation's public variables: when the Sun's heat rises, the Wind drops, the Swift slows, the Meadow grows and the Banana rots faster."]
 },
 {
- id:"fingerprint",code:"05",name:"Fingerprint Forest",kind:"Location",x:40,y:28,
- lede:"A forest whose growth rings are fingerprints.",
- images:[{src:"assets/fae/fingerprintforest.jpg",cap:"Fingerprint Forest"},{src:"assets/fae/fingerprintforest-dog.jpg",cap:"Fingerprint Forest, with dog"}],
- msw:{text:["One of three short films cut from the world model research: Fingerprint Forest, Solar Field Complex and World Model Graveyard."]},
- draft:"Draft text. To be filled from the Discord notes."
+ id:"agents",code:"10",name:"Micro, Meso, Macro",kind:"Characters · the Leap",hidden:true,
+ lede:"Chain reactions between scales. You play as a micro agent, then Leap.",
+ body:[
+  "MACRO: the Sun, the Moon, the Black Hole. Played with a dial and a heart-rate sensor. The most powerful agents are the ones players have least agency over.",
+  "MESO: Artificial Cloud, Wind, Tectonics, Meadow. Played with a touchpad and an endless rotary encoder, from a 2.5D map view.",
+  "MICRO: Dog, Swift, Banana, Trilobite RTX, Sprinkler, Robot Roach, Beyblade Drone, Physalia, Mole. Played with an arcade joystick and a pinball plunger to hop.",
+  "The Mole burrows like a tectonic plate. The Trilobite RTX scuttles, swarms and causes powerouts. The Swift sings a lullaby to the Moon and performs a vesper flight at dusk. The Dog frolics, races, barks (the frequency glitches out roaches and trilobites) and pees, which slows anomalies and Moving Castles and makes meadows grow. The Banana ripens, swings and rolls away. The center-pivot Sprinkler rotates, rolls, tills and sprays."
+ ],
+ images:[{src:"assets/miro/trilobite-model.jpg",cap:"Trilobite RTX, 3D model"}]
 },
 {
- id:"sprinkler",code:"06",name:"Center Pivot Sprinkler",kind:"Location",x:78,y:30,
- lede:"Crop circles seen from orbit: farmland drawn by a rotating arm.",
- draft:"Draft text and images to come."
+ id:"loop",code:"11",name:"Worldslop slot machine",kind:"Station A · how a world begins",hidden:true,
+ lede:"Pull the handle. Three reels of words make one world, and one ANOMALY.",
+ body:["Every session starts at the slot machine. The three words become a prompt for a world model; the world is pre-computed (safer, checkable) and folded into the Overworld, where its anomaly spawns and the leak spreads. Then you roam as a micro agent, collide with the anomaly, pair with a player or an AI, Leap to another scale and play a two-minute co-op minigame. Win, and the anomaly goes to the graveyard. Lose, and it becomes a Moving Castle.","Two real-time documentaries run alongside: one through the eyes of an 'art director', a human or an AI recording the drama, and one a nature documentary wholly indifferent to the players."],
+ tags:["Unity","Local authoritative server","Nephila (Flora Weil)","PAN research collaboration","In-game alphabet with Bye Bye Binary"]
 },
 {
- id:"graveyard",code:"07",name:"World Model Graveyard",kind:"Location",x:52,y:78,
- lede:"Where discarded worlds go: every generation that drifted too far.",
- images:[{src:"assets/fae/wm-graveyard2.jpg",cap:"World Model Graveyard"}],
- msw:{img:"assets/fae/genie-t4-lagos-r1-10.jpg",cap:"Test 4: a Lagos market street fed back into Genie 10 times",text:["In the 'Predigested Worlds' test each world's last frame seeds the next, like a game of telephone. A Lagos market street regressed over ten rounds into an empty jungle path, and the woman at its centre was replaced by a man. The London control drifted sideways, through New York and Tokyo, and came home to heritage London. Modernity persisted for London. For Lagos it was erased."],href:"../#t4"}
-},
-{
- id:"agents",code:"08",name:"Agents and Anomalies",kind:"Characters",x:44,y:46,
- lede:"Trilobyte, Swift, Mole, Jelly, Banana, Dog: the micro agents who live in the simulation, and Leap.",
- images:[{src:"assets/fae/trilo1.jpg",cap:"Trilobyte"},{src:"assets/fae/swift1.jpg",cap:"Swift"},{src:"assets/fae/mole1.jpg",cap:"Mole"},{src:"assets/fae/jelly1.jpg",cap:"Jelly"},{src:"assets/fae/banana1.jpg",cap:"Banana"}],
- body:["Agent behaviour runs on a custom LLM layer, with Nephila (Flora Weil) for collaborative, swarm-like worldbuilding."],
- draft:"Draft text. To be filled from the Discord notes."
-},
-{
- id:"text-layer",code:"09",name:"The Hidden Script",kind:"Research",x:60,y:20,
- lede:"Before any pixel is rendered, a language model has already decided who lives here.",
- msw:{img:"assets/fae/pan-1a-w01-rewritten-script-v2.jpg",cap:"PAN rewrites the prompt into a shot script before rendering",text:["MBZUAI's PAN world model rewrites every prompt into a timestamped shot script with an LLM. Running the same prompt and seeds through an OpenAI rewriter and a Kimi (Chinese, open-weight) rewriter produced different worlds. The value-laden choices are made in the text layer, before anything is drawn. OVERWORLD makes that layer playable."],href:"../#t8"},
- images:[{src:"assets/fae/compare-genie-pan-grid.jpg",cap:"Genie 3 and PAN, same prompt"}]
-},
-{
- id:"earth-engine",code:"→",name:"Earth Engine",kind:"Neighbouring world",far:true,x:8,y:84,
+ id:"earth-engine",code:"↗",name:"Earth Engine",kind:"Neighbouring world",x:6,y:93,far:true,
  lede:"What if a video game let the planet play itself?",
- body:["Earth-as-Player: the Earth is the main character and the human is more like an NPC. Real-time weather from the player's location shapes the game. Move too fast and you might trigger a sandstorm, a flash flood, an avalanche. Slow down and the world slows down with you. The film Ground Truthing is its prelude."],
- tags:["MUNCH Triennale, Oslo","National Taiwan Museum of Fine Arts","Canyon, New York","Forthcoming: Guggenheim Abu Dhabi, V&A"],
+ body:["Earth-as-Player: the Earth is the main character and the human is more like an NPC. Real-time weather from the player's location shapes the game. Move too fast and you might trigger a sandstorm, a flash flood, an avalanche. Slow down and the world slows down with you. Something between an ecological tamagotchi and an affective divination tool. The film Ground Truthing is its prelude."],
+ tags:["MUNCH Triennale, Oslo","National Taiwan Museum of Fine Arts","Canyon, New York","Forthcoming: Guggenheim Abu Dhabi · V&A"],
  links:[{t:"alicebucknell.com",href:"https://alicebucknell.com"}]
 },
 {
- id:"coyote-time",code:"→",name:"Coyote Time",kind:"Neighbouring world",far:true,x:92,y:84,
+ id:"coyote-time",code:"↗",name:"Coyote Time",kind:"Neighbouring world",x:94,y:93,far:true,
  lede:"A gig worker delivers a package to St Louis's City Museum, and the night never ends.",
- body:["A pixel-art adventure game commissioned by the Counterpublic Triennial (2026). Named after the grace-period mechanic in platformers, it uses 'C time', sideways time, to explore alternative timelines, unstable archives, the slow violence of civic mismanagement, ecological grief, lost histories of the games industry, and love as a counterweight."],
- tags:["Counterpublic 2026","6–7 hours","Release after the triennial"],
+ body:["A pixel-art adventure game commissioned by the Counterpublic Triennial (2026). Named after the grace period in platformers, it uses 'C time', sideways time, to explore alternative timelines, unstable archives, the slow violence of civic mismanagement, ecological grief, lost histories of the games industry, and love as a counterweight. Six to seven hours long, made by a team of six."],
+ tags:["Counterpublic 2026","Full release after the triennial"],
  links:[{t:"Play the demo",href:"https://coyotetime.world/"},{t:"Trailer",href:"https://vimeo.com/bucknella/ctdemo"},{t:"e-flux",href:"https://www.e-flux.com/criticism/6782482/counterpublic-2026-coyote-time"}]
 }
 ]};
