@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OVERWORLD · map of works in progress</title>
+<meta name="description" content="OVERWORLD: a multiplayer, multiscalar world simulator by Alice Bucknell. An interactive map of the game's research and development.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--ink:#0d0d0d;--soft:#777;--line:#d8d8d8;--green:#00b347;--hl:#c8ffd9;--bg:#f4f2ec}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Inter Tight",system-ui,sans-serif}
+.mono{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.02em}
+a{color:inherit}
+/* Map viewport */
+#vp{position:fixed;inset:0;cursor:grab;touch-action:none}
+#vp.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#world>img.map{display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+/* Hotspots */
+.spot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit}
+.spot .ring{width:var(--r,38px);height:var(--r,38px);border-radius:50%;border:2px solid var(--green);background:rgba(200,255,217,.35);position:relative}
+.spot .ring::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--green);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.spot .lab{background:#fff;border:1px solid var(--ink);border-radius:999px;padding:2px 12px;white-space:nowrap;font-size:var(--fs,15px);font-weight:500;box-shadow:0 2px 0 var(--ink)}
+.spot .lab small{font-family:"JetBrains Mono",monospace;font-size:.7em;color:var(--green);margin-right:6px;font-weight:400}
+.spot:hover .ring,.spot.on .ring{background:var(--green)}
+.spot:hover .lab,.spot.on .lab{background:var(--hl)}
+.spot.far .ring{border-style:dashed}
+/* Castle */
+#castle{position:absolute;width:var(--cw,170px);transform:translate(-50%,-92%);pointer-events:auto;cursor:pointer;transition:none;z-index:3}
+#castle img{width:100%;display:block;transform-origin:50% 100%;animation:stomp .9s ease-in-out infinite;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+#castle.rest img{animation:none}
+@keyframes stomp{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+/* Chrome */
+header{position:fixed;left:24px;top:20px;z-index:10;pointer-events:none;max-width:min(460px,calc(100vw - 48px))}
+header h1{margin:0;font-weight:300;font-size:clamp(34px,4.6vw,60px);line-height:.92;letter-spacing:-.02em}
+header p{margin:8px 0 0;color:#333;font-size:15px;background:rgba(244,242,236,.82);padding:6px 10px;border-radius:12px;pointer-events:auto}
+header .back{pointer-events:auto;display:inline-block;margin-top:8px;text-decoration:none;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:2px 10px;background:#fff}
+.tour{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10;display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--ink);border-radius:999px;padding:6px 8px;box-shadow:0 2px 0 var(--ink)}
+.tour button{font:inherit;font-size:14px;border:1px solid var(--ink);background:#fff;border-radius:999px;padding:4px 14px;cursor:pointer}
+.tour button:hover{background:var(--hl)}
+.tour .ix{min-width:70px;text-align:center}
+.zoom{position:fixed;right:20px;bottom:20px;z-index:10;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:#fff;font-size:18px;cursor:pointer}
+/* Panel */
+#panel{position:fixed;top:0;right:0;height:100%;width:min(560px,100vw);background:#fff;border-left:1px solid var(--ink);z-index:20;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:28px 30px 120px}
+#panel.open{transform:none}
+#panel .x{position:sticky;top:0;float:right;border:1px solid var(--ink);background:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;z-index:2}
+#panel .kicker{color:var(--green)}
+#panel h2{font-weight:400;font-size:38px;line-height:1.02;letter-spacing:-.01em;margin:6px 0 14px}
+#panel .lede{font-size:19px;font-weight:300;line-height:1.45;margin:0 0 18px}
+#panel p{margin:0 0 14px}
+#panel figure{margin:0 0 16px}
+#panel figure img,#panel figure video{width:100%;display:block;border:1px solid var(--ink);border-radius:14px;background:#eee}
+#panel figcaption{font-size:12px;color:var(--soft);margin-top:5px}
+#panel .frame{border:1px solid var(--ink);border-radius:22px;padding:18px 20px;margin:22px 0;position:relative}
+#panel .frame>.lbl{position:absolute;top:-10px;left:18px;background:#fff;padding:0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+#panel .frame.msw{border-color:var(--green)}
+#panel .frame.msw>.lbl{color:var(--green)}
+#panel .tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px}
+#panel .tags span{border:1px solid var(--green);border-radius:999px;padding:2px 10px;font-size:13px}
+#panel .q{font-style:italic;color:#333}
+#panel .links a{display:inline-block;margin:0 8px 8px 0;border:1px solid var(--ink);border-radius:999px;padding:3px 12px;text-decoration:none;font-size:14px}
+#panel .links a:hover{background:var(--hl)}
+#panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+#panel .grid figure{margin:0}
+#panel .grid img{aspect-ratio:1;object-fit:cover}
+#panel .draft{border:1px dashed var(--soft);border-radius:12px;padding:8px 12px;color:var(--soft);font-size:13px}
+.lb{position:fixed;inset:0;background:rgba(13,13,13,.92);z-index:40;display:none;place-items:center;padding:4vw;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:88vh;border-radius:8px}
+#coord{position:fixed;left:24px;bottom:20px;z-index:30;background:#000;color:#0f0;padding:6px 10px;border-radius:8px;display:none}
+@media (max-width:700px){header p{font-size:13px}.tour .lbl{display:none}#panel{padding:20px 18px 100px}#panel h2{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.spot .ring::after,#castle img{animation:none}}
+</style></head><body>
+<div id="vp"><div id="world"><img class="map" id="mapimg" alt="Hand-drawn OVERWORLD map" src="assets/map.jpg"></div></div>
+
+<header>
+ <h1>OVER<br>WORLD</h1>
+ <p>A multiplayer, multiscalar world simulator, co-authored by human and AI players. This is the game's map, and a map of its research. Click a place to enter it.</p>
+ <a class="back mono" href="../">← Medium Sized World</a>
+</header>
+
+<div class="tour" role="toolbar" aria-label="Guided tour">
+ <button id="prev" aria-label="Previous place">←</button>
+ <span class="ix mono" id="ix">Start</span>
+ <button id="next" aria-label="Next place">Next →</button>
+ <button id="all" title="Show the whole map">Whole map</button>
+</div>
+<div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+
+<aside id="panel" aria-live="polite"><button class="x" id="close" aria-label="Close">×</button><div id="pc"></div></aside>
+<div class="lb" id="lb"><img alt=""></div>
+<div id="coord" class="mono"></div>
+
+<script src="places.js"></script>
+<script>
+(()=>{
+const P=window.OW_PLACES, vp=document.getElementById("vp"), world=document.getElementById("world"), img=document.getElementById("mapimg");
+const STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let W=0,H=0,s=1,tx=0,ty=0,minS=.1,anim=null;
+
+function apply(){world.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+ const inv=1/s;document.querySelectorAll(".spot").forEach(el=>el.style.transform=`translate(-50%,-50%) scale(${Math.min(inv*1.0,6)})`);
+ const c=document.getElementById("castle");if(c)c.style.setProperty("--cw",`${Math.min(170*inv,900)}px`);}
+function clamp(){const vw=innerWidth,vh=innerHeight,sw=W*s,sh=H*s;
+ tx=sw<vw?(vw-sw)/2:Math.min(0,Math.max(vw-sw,tx));ty=sh<vh?(vh-sh)/2:Math.min(0,Math.max(vh-sh,ty));}
+function fit(){minS=Math.min(innerWidth/W,innerHeight/H);return {s:minS,tx:(innerWidth-W*minS)/2,ty:(innerHeight-H*minS)/2}}
+function flyTo(t,ms=1100){if(anim)cancelAnimationFrame(anim);if(STILL){s=t.s;tx=t.tx;ty=t.ty;clamp();apply();return}
+ const a={s,tx,ty},t0=performance.now(),e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+ (function step(now){const k=Math.min(1,(now-t0)/ms),q=e(k);s=a.s+(t.s-a.s)*q;tx=a.tx+(t.tx-a.tx)*q;ty=a.ty+(t.ty-a.ty)*q;apply();if(k<1)anim=requestAnimationFrame(step);else{clamp();apply()}})(t0);}
+function focus(p,zoom){const panelW=innerWidth>900?Math.min(560,innerWidth*.45):0;const z=Math.max(minS,Math.min(zoom||p.zoom||minS*2.2,4));
+ const cx=(innerWidth-panelW)/2,cy=innerHeight/2;flyTo({s:z,tx:cx-p.x/100*W*z,ty:cy-p.y/100*H*z});}
+
+// Build spots
+function build(){P.places.forEach((p,i)=>{const b=document.createElement("button");b.className="spot"+(p.far?" far":"");b.style.left=p.x+"%";b.style.top=p.y+"%";b.dataset.i=i;
+ b.innerHTML=`<span class="ring"></span><span class="lab"><small>${esc(p.code||"")}</small>${esc(p.name)}</span>`;
+ b.addEventListener("click",e=>{e.stopPropagation();go(i)});world.appendChild(b)});
+ const c=document.createElement("div");c.id="castle";c.title="The Moving Castle";c.innerHTML=`<img src="assets/castle.png" alt="The Moving Castle">`;world.appendChild(c);
+ c.addEventListener("click",e=>{e.stopPropagation();const k=P.places.findIndex(p=>p.id==="castle");if(k>=0)go(k)});castleLife(c);}
+
+// Castle stalks between places
+function castleLife(c){let x=50,y=55;const put=()=>{c.style.left=x+"%";c.style.top=y+"%"};put();if(STILL){c.classList.add("rest");return}
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ (async()=>{for(;;){const t=P.places[Math.floor(Math.random()*P.places.length)];const nx=t.x+(Math.random()*8-4),ny=t.y+6+Math.random()*4;
+  const d=Math.hypot(nx-x,ny-y),dur=Math.max(4,d*0.9);c.classList.remove("rest");c.querySelector("img").style.scale=nx<x?"-1 1":"1 1";
+  c.style.transition=`left ${dur}s linear, top ${dur}s linear`;x=nx;y=ny;put();await wait(dur*1000);c.classList.add("rest");await wait(1500+Math.random()*3500);}})();}
+
+// Panel
+const panel=document.getElementById("panel"),pc=document.getElementById("pc");let cur=-1;
+function fig(src,cap){if(!src)return"";const v=/\.(mp4|webm)$/i.test(src);return `<figure>${v?`<video src="${esc(src)}" autoplay muted loop playsinline></video>`:`<img src="${esc(src)}" alt="${esc(cap||"")}" loading="lazy" data-zoom>`}${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`}
+function render(p){const im=p.images||[];
+ pc.innerHTML=`<div class="kicker mono">${esc(p.code||"")} · ${esc(p.kind||"")}</div><h2>${esc(p.name)}</h2>
+ ${p.lede?`<p class="lede">${esc(p.lede)}</p>`:""}
+ ${im[0]?fig(im[0].src,im[0].cap):""}
+ ${(p.body||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
+ ${p.tags?`<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
+ ${im.length>1?`<div class="grid">${im.slice(1).map(m=>fig(m.src,m.cap)).join("")}</div>`:""}
+ ${p.msw?`<div class="frame msw"><span class="lbl">From Medium Sized World</span>${p.msw.img?fig(p.msw.img,p.msw.cap):""}${p.msw.text.map(t=>`<p>${esc(t)}</p>`).join("")}${p.msw.href?`<div class="links"><a href="${esc(p.msw.href)}">Open the test →</a></div>`:""}</div>`:""}
+ ${p.quote?`<p class="q">${esc(p.quote)}</p>`:""}
+ ${p.links?`<div class="links">${p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>`:""}
+ ${p.draft?`<p class="draft">${esc(p.draft)}</p>`:""}`;
+ pc.querySelectorAll("[data-zoom]").forEach(i=>i.onclick=()=>{lb.querySelector("img").src=i.src;lb.classList.add("on")});
+ panel.scrollTop=0;}
+function go(i){cur=(i+P.places.length)%P.places.length;const p=P.places[cur];
+ document.querySelectorAll(".spot").forEach(el=>el.classList.toggle("on",+el.dataset.i===cur));
+ render(p);panel.classList.add("open");focus(p);document.getElementById("ix").textContent=`${cur+1} / ${P.places.length}`;history.replaceState(null,"","#"+p.id);}
+function closeP(){panel.classList.remove("open");document.querySelectorAll(".spot").forEach(el=>el.classList.remove("on"));history.replaceState(null,"",location.pathname)}
+document.getElementById("close").onclick=closeP;
+document.getElementById("next").onclick=()=>go(cur+1);
+document.getElementById("prev").onclick=()=>go(cur<0?P.places.length-1:cur-1);
+document.getElementById("all").onclick=()=>{closeP();flyTo(fit())};
+const lb=document.getElementById("lb");lb.onclick=()=>lb.classList.remove("on");
+addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(cur+1)}else if(e.key==="ArrowLeft")go(cur<0?P.places.length-1:cur-1);else if(e.key==="Escape"){if(lb.classList.contains("on"))lb.classList.remove("on");else closeP()}else if(e.key==="0"){closeP();flyTo(fit())}else if(e.key==="e"&&e.altKey){edit=!edit;coord.style.display=edit?"block":"none"}});
+
+// Pan & zoom
+let drag=null,edit=false;const coord=document.getElementById("coord");
+vp.addEventListener("pointerdown",e=>{if(e.target.closest(".spot,#castle"))return;drag={x:e.clientX,y:e.clientY,tx,ty,moved:false};vp.classList.add("drag");vp.setPointerCapture(e.pointerId)});
+vp.addEventListener("pointermove",e=>{if(edit){const px=((e.clientX-tx)/s/W*100).toFixed(1),py=((e.clientY-ty)/s/H*100).toFixed(1);coord.textContent=`x:${px} y:${py}`}
+ if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;tx=drag.tx+dx;ty=drag.ty+dy;clamp();apply()});
+vp.addEventListener("pointerup",e=>{vp.classList.remove("drag");if(drag&&!drag.moved&&edit)navigator.clipboard?.writeText(coord.textContent);drag=null});
+function zoomAt(f,cx,cy){const ns=Math.max(minS,Math.min(4,s*f));tx=cx-(cx-tx)*ns/s;ty=cy-(cy-ty)*ns/s;s=ns;clamp();apply()}
+vp.addEventListener("wheel",e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
+document.getElementById("zin").onclick=()=>zoomAt(1.4,innerWidth/2,innerHeight/2);
+document.getElementById("zout").onclick=()=>zoomAt(1/1.4,innerWidth/2,innerHeight/2);
+addEventListener("resize",()=>{fit();clamp();apply()});
+
+function start(){W=img.naturalWidth;H=img.naturalHeight;world.style.width=W+"px";world.style.height=H+"px";const f=fit();s=f.s;tx=f.tx;ty=f.ty;apply();build();apply();
+ const h=location.hash.slice(1),k=P.places.findIndex(p=>p.id===h);if(k>=0)setTimeout(()=>go(k),400);}
+if(img.complete&&img.naturalWidth)start();else img.onload=start;
+})();
+</script></body></html>
