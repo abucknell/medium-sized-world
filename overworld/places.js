@@ -8,9 +8,9 @@ window.OW_PLACES={places:[
  body:[
   "Named after the overworld, the map inside a video game that connects all its locations across scales, the game is a persistent shared world for one to five players at a time, with AI agents filling the gaps. Visitors drop in for ten to twenty minutes; the simulation never stops.",
   "You hop from agent to agent, find the ANOMALIES, Leap to another scale and talk to other players. Or are they agents? The goal is to win short co-op minigames that purge anomalies before they become MOVING CASTLES, and before a cosmic event swallows the world.",
-  "World models, AI systems that run an internal simulation of the world, are here as both material and subject. Their documented flaws (ghosting, impossible geometry, object amnesia, sandbox escapes) become the game's mechanics."
+  "It is the first artist videogame developed with world models, the text-to-world generators billed as the next frontier of AI. Built on research-led inquiry and beta access to three core models (Google's Genie, World Labs' Atlas and PAN), OVERWORLD also critiques the systems it plays: their documented flaws (ghosting, impossible geometry, object amnesia, sandbox escapes) become the game's mechanics."
  ],
- tags:["Co-op ecosystem sim","Asymmetric party game","Alt controllers","1–5 players + AI","Genie · Marble · PAN","Physical installation"],
+ tags:["Co-op ecosystem sim","Asymmetric party game","Alt controllers","1–5 players + AI","Genie · Atlas · PAN","Physical installation"],
  video:{src:"../videos/world-model-graveyard-loop.mp4",cap:"World Model Graveyard, from the Medium Sized World research"}
 },
 {
@@ -82,13 +82,19 @@ window.OW_PLACES={places:[
  images:[{src:"assets/miro/trilobite-model.jpg",cap:"Trilobite RTX, 3D model"}]
 },
 {
- id:"loop",code:"11",name:"Worldslop slot machine",kind:"Station A · how a world begins",hidden:true,
- lede:"Pull the handle. Three reels of words make one world, and one ANOMALY.",
- body:["Every session starts at the slot machine. The three words become a prompt for a world model; the world is pre-computed (safer, checkable) and folded into the Overworld, where its anomaly spawns and the leak spreads. Then you roam as a micro agent, collide with the anomaly, pair with a player or an AI, Leap to another scale and play a two-minute co-op minigame. Win, and the anomaly goes to the graveyard. Lose, and it becomes a Moving Castle.","Two real-time documentaries run alongside: one through the eyes of an 'art director', a human or an AI recording the drama, and one a nature documentary wholly indifferent to the players."],
- tags:["Unity","Gaussian splats","Local authoritative server","Nephila (Flora Weil)","PAN research collaboration","In-game alphabet with Bye Bye Binary"]
+ id:"loop",code:"11",name:"The Worldslop machine",kind:"Station A · how a world begins",hidden:true,
+ lede:"A casino-like custom controller: pull the handle to generate a world model and launch it into the game as an ANOMALY, a rogue agent that brings chaos and threatens the shared world.",
+ body:["Three reels of words make one prompt, one world and one anomaly. The world is pre-computed (safer, checkable) and folded into the Overworld, where its anomaly spawns and the leak spreads. Then you roam as a micro agent, collide with the anomaly, pair with a player or an AI, Leap to another scale and play a two-minute co-op minigame. Win, and the anomaly goes to the graveyard. Lose, and it becomes a Moving Castle.","The Worldslop machine is developed with Nephila, a Paris-based studio making 'social swarmware'."],
+ tags:["Custom controller","Unity","Gaussian splats","Nephila, Paris","PAN research collaboration","In-game alphabet with Bye Bye Binary"]
 },
 {
- id:"room",code:"12",name:"The room",kind:"Installation",hidden:true,
+ id:"tidepool",code:"12",name:"The worlding tidepool",kind:"A world within a world",hidden:true,
+ lede:"Every creature of the Worldslop machine lives in a worlding tidepool: a world within the world.",
+ body:["The tidepool can be visited online and transformed by agents, and what happens there changes the gameplay in the room in real time.","This enables what Bucknell calls asynchronous multiplayer: a new game typology for hybrid play across time zones, physical locations and scales. You don't have to be in the room, or awake at the same hour, to be playing the same Overworld."],
+ tags:["Asynchronous multiplayer","Online + in the room","Live link to gameplay","With Nephila"]
+},
+{
+ id:"room",code:"13",name:"The room",kind:"Installation",hidden:true,
  lede:"A physical installation: five play stations around a fingerprint-shaped deck, two giant screens, and inflatable creatures overhead.",
  body:["Stations ring the room, each with its own controller: a slot machine handle for the Worldslop, arcade joysticks and pinball plungers for the micros, a touchpad and endless rotary encoder for the meso, and a dial with a heart-rate sensor for the macro. Players sit on a raised deck shaped like the Fingerprint Forest.","Above them a hexagon of screens shows each station, and two LED walls run the real-time documentaries: a 9:16 'art director' cut and a 16:9 nature documentary. Sound is spatialised in the room, not on headphones, so you can always hear that everyone shares the same Overworld. Hanging overhead: an inflatable Beyblade drone, a sitting dog nearly four metres tall, and the twelve-metre Moving Castle."],
  tags:["1–5 players + AI","10–20 minutes per visitor","Infinite simulation","For non-gamers, 8+"]
