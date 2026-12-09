@@ -126,7 +126,7 @@ window.OW_PLACES={places:[
   {h:"Sami El-Enany · sound",people:[{name:"Sami El-Enany",role:"Composer and sound artist (London)",bio:["British Egyptian composer and sound artist working across instrumental, electronic and field recording: screen scores, sound design, sound art, records and film. Scores include the Nollywood feature Walking With Shadows and BBC documentaries; he holds an MA in Composition from the Royal College of Music, and guest lectures on Decolonial Futures at the Sandberg Institute. Below: Opix, his album with Dampé (Faith & Industry, 2020)."]}],embed:{src:"https://bandcamp.com/EmbeddedPlayer/album=67784294/size=large/bgcol=ffffff/linkcol=00b347/artwork=small/transparent=true/",h:300,title:"Opix by Sami El-Enany and Dampé"},links:[{t:"Opix on Bandcamp",href:"https://samielenanyanddampe.bandcamp.com/album/opix"}]}
  ]
 },
-{id:"earth-engine",code:"↗",group:"Neighboring worlds",name:"Earth Engine",kind:"Neighboring world",x:6,y:93,far:true,
+{id:"earth-engine",code:"↗",group:"Neighboring worlds",name:"Earth Engine",kind:"Neighboring world",x:3,y:20,far:true,
  lede:"What if a video game let the planet play itself?",
  videos:[{src:"assets/video/capture-atlas-loop.mp4",cap:"Capture Atlas, Earth Engine's website version"}],
  body:["Earth-as-Player: the Earth is the main character and the human is more like an NPC. Real-time weather from the player's location shapes the game. Move too fast and you might trigger a sandstorm, a flash flood, an avalanche. Slow down and the world slows down with you. Something between an ecological tamagotchi and an affective divination tool. The film Ground Truthing is its prelude."],
