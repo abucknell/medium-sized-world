@@ -142,6 +142,15 @@ window.OW_PLACES={places:[
   {h:"Serpentine Future Art Ecosystems · research support",people:[{name:"Serpentine FAE",img:"assets/logos/serpentine-fae.png",role:"Research supporter (London)",bio:["OVERWORLD's research is supported by Serpentine's Future Art Ecosystems through Alice Bucknell's fellowship: they are the inaugural Serpentine Future Art Ecosystems R&D Fellow (2026–2027)."]}]}
  ]
 },
+{id:"inspo",code:"19",group:"References",name:"Inspiration",kind:"Games and references",hidden:true,
+ lede:"The games OVERWORLD learns from: bodies you can borrow, scales you can slide between, and worlds that play themselves.",
+ sections:[
+  {h:"Tchia · Awaceb (2023)",body:["Soul-jumping lets you leave your body and possess any animal or object on the island, a bird, a rock, a lamp, and play as it. It's the clearest reference for possession in OVERWORLD: every creature on the map is a body a player can borrow."],images:[{src:"assets/inspo/tchia_1.jpg",cap:"Tchia (Awaceb, 2023). Steam screenshot"},{src:"assets/inspo/tchia_2.jpg",cap:"Tchia (Awaceb, 2023). Steam screenshot"}],grid:""},
+  {h:"1000xRESIST · sunset visitor (2024)",body:["In the communion sequences you step inside another person's memories. Possession here is intimate and unsettling, and transformation is violent rather than seamless, a reminder that taking over another body should cost something."],images:[{src:"assets/inspo/1000xresist_1.jpg",cap:"1000xRESIST (sunset visitor, 2024). Steam screenshot"},{src:"assets/inspo/1000xresist_2.jpg",cap:"1000xRESIST (sunset visitor, 2024). Steam screenshot"}],grid:""},
+  {h:"Everything · David OReilly (2017)",body:["Play as anything: an animal, a planet, a grain of pollen, a galaxy. Everything treats every object as a playable character and lets you slide up and down between scales. It's the template for Micro, Meso and Macro, and the spirit of the Leap."],images:[{src:"assets/inspo/everything_1.jpg",cap:"Everything (David OReilly, 2017). Steam screenshot"},{src:"assets/inspo/everything_2.jpg",cap:"Everything (David OReilly, 2017). Steam screenshot"}],grid:""},
+  {h:"Dwarf Fortress · Bay 12 Games (2006–)",body:["A simulation so deep it writes its own history: weather, geology, economies and grudges cascade into stories no one scripted, and every agent has needs and a past. It's the model for an Overworld that keeps playing itself whether or not anyone is watching, and its maps are a reference for the Macro data-overlay look."],images:[{src:"assets/inspo/dwarf_fortress_1.jpg",cap:"Dwarf Fortress (Bay 12 Games, Steam edition 2022). Fort by Climhazzard"},{src:"assets/inspo/dwarf_fortress_2.jpg",cap:"Dwarf Fortress (Bay 12 Games, Steam edition 2022). Fort by Diphylium"}],grid:""}
+ ]
+},
 {id:"earth-engine",code:"↗",group:"Neighboring worlds",name:"Earth Engine",kind:"Neighboring world",x:3,y:20,far:true,
  lede:"What if a video game let the planet play itself?",
  videos:[{src:"assets/video/capture-atlas-loop.mp4",cap:"Capture Atlas, Earth Engine's website version"}],
