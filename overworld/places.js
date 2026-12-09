@@ -76,9 +76,9 @@ window.OW_PLACES={places:[
 },
 {id:"minigames",code:"11",group:"The game",name:"Minigames",kind:"Co-op play · purging anomalies",hidden:true,
  lede:"Collide with an anomaly, pair up with a player or an AI, Leap, and you have two minutes to purge it together.",
- videos:[{src:"assets/video/minigame.mp4",cap:"Minigame prototype: matchmaking a host and a partner"},{src:"assets/video/dog-pile.mp4",cap:"Dog Pile, a minigame prototype"}],
+ videos:[{src:"assets/video/minigame.mp4",cap:"Minigame prototype: matchmaking a host and a partner"},{src:"assets/video/dog-pile.mp4",cap:"Dog Pile, a minigame prototype"},{src:"assets/video/minigame-two-way.mp4",poster:"assets/video/minigame-two-way-poster.jpg",long:true,cap:"Two-way communication between paired players in a minigame (Owen, 30 Oct)"}],
  body:["Minigames are where the scales meet. A micro that bumps into an anomaly opts into matchmaking; the other station freezes its input, both players are pulled into a short co-op game, and the result goes back to the server. Win, and the anomaly is ejected to the World Model Graveyard. Lose, and it becomes a Moving Castle.","When no human is free, AI agents play the minigame too, with the Anomaly or Moving Castle itself as their opponent. Each minigame is built from one template, so new ones can be added as the world grows."],
- sections:[{h:"Tutorial onboarding",body:["The tutorial puts a first-time visitor into the banana. Once they take control, the camera pans to the outer edge of the tutorial space, where a World Leak happens: the first anomaly. Alice has proposed a 'mood ring portal' as the threshold into the game, after Studio Nick Verstand's Aura. Tutorial V2 is in progress for the December playtest."]}],
+ sections:[{h:"Tutorial onboarding",body:["The tutorial puts a first-time visitor into the banana. Once they take control, the camera pans to the outer edge of the tutorial space, where a World Leak happens: the first anomaly. Alice has proposed a 'mood ring portal' as the threshold into the game, after Studio Nick Verstand's Aura. Tutorial V2 is in progress for the December playtest."],videos:[{src:"assets/video/tutorial-v2.mp4",poster:"assets/video/tutorial-v2-poster.jpg",long:true,cap:"Tutorial V2 pass, 4 December (Victor Meas)"}]}],
  tags:["2-minute co-op","Matchmaking opt-in","Human + AI pairs","Results feed the world leak"]
 },
 {id:"loop",code:"12",group:"The game",name:"The Worldslop machine",kind:"Station A · how a world begins",hidden:true,
@@ -87,7 +87,7 @@ window.OW_PLACES={places:[
  images:[{src:"assets/renders/worldslop-machine.jpg",cap:"The Worldslop machine: a casino slot machine for generating worlds (render)"}],videos:[{src:"assets/video/slot-machine.mp4",cap:"Slot machine reels, animation test"}],
  tags:["Custom controller","Unity","Gaussian splats","Nephila, Paris","PAN research collaboration","In-game alphabet with Bye Bye Binary"]
 },
-{id:"tidepool",code:"13",group:"The game",name:"The worlding tidepool",kind:"A world within a world",hidden:true,
+{id:"tidepool",code:"13",group:"The game",frame:{src:"assets/tidepool/",cap:"The worlding tidepool, a toon-shaded sketch. Click the water to drop a pebble."},name:"The worlding tidepool",kind:"A world within a world",hidden:true,
  lede:"Every creature of the Worldslop machine lives in a worlding tidepool: a world within the world.",
  body:["The tidepool can be visited online and transformed by agents, and what happens there changes the gameplay in the room in real time.","This enables what Bucknell calls asynchronous multiplayer: a new game typology for hybrid play across time zones, physical locations and scales. You don't have to be in the room, or awake at the same hour, to be playing the same Overworld."],
  images:[{src:"assets/dev/nephila_1.jpg",cap:"Nephila's swarm tool: a grid of generated worlds"},{src:"assets/dev/nephila_2.jpg",cap:"Nephila: viewing a single world"}],
@@ -97,13 +97,13 @@ window.OW_PLACES={places:[
  lede:"A planet-scale simulation that never stops: a grid of cells, agents that are born, live and die, and a world leak that keeps rising until the Black Hole resets everything.",
  videos:[{src:"assets/video/sim-grid.mp4",cap:"Unity simulation: the grid scene"},{src:"assets/video/sim-zoomout.mp4",cap:"Zooming out from the simulation"}],
  body:["Younes is building the server-side simulation with cascading data: grid, cells, agent life cycle and game loop, with a top-down 2D visualiser streaming the world state to every station. Sinusoidal 'autopilot' curves (amplitude, frequency, noise) drive the Intensification, and the Black Hole Regen trigger is computed from the world leak.","Owen's network layer keeps every station in the same world: if one station decides the swift is above the solar panel, the other station sees that too. Which agents a station controls can be decided by grid, by radius or by view distance."],
- images:[{src:"assets/dev/map_pov.jpg",cap:"Meso view: terrain, regions and agent navigation"},{src:"assets/dev/agents.jpg",cap:"Server view: agents on the grid"},{src:"assets/dev/agentlogic.jpg",cap:"Step-by-step agent authority logic"}],
+ images:[{src:"assets/dev/simulation-loop.jpg",cap:"Owen's simulation loop: what the server and each station client exchange"},{src:"assets/dev/map_pov.jpg",cap:"Meso view: terrain, regions and agent navigation"},{src:"assets/dev/agents.jpg",cap:"Server view: agents on the grid"},{src:"assets/dev/agentlogic.jpg",cap:"Step-by-step agent authority logic"}],
  tags:["Server-authoritative","Agent life cycle","World leak","Black Hole Regen","Unity"]
 },
 {id:"films",code:"15",group:"The game",name:"Two world instances",kind:"The films · real-time cinema",hidden:true,
  lede:"Alongside the game run two filmic 'world instances': real-time cinematic simulations shot inside the game, unique to each playthrough.",
  body:["One follows the style of a nature documentary, wholly indifferent to the players. The other is a reality TV show, seen through the eyes of an 'art director', a human or an AI recording the drama. OVERWORLD uses the language, logic and genre tropes of time-based media to blur the line between play and film.","In the room they run on two LED walls: a 9:16 'art director' cut and a 16:9 nature documentary."],
- images:[{src:"assets/renders/ow-vertical-film.jpg",cap:"The 9:16 'art director' wall (proposed installation render)"},{src:"assets/renders/ow-horizontal-film.jpg",cap:"The 16:9 nature documentary wall (render)"},{src:"assets/renders/ow-blue.jpg",cap:"The hall at night, Physalia on screen (render)"}]
+ images:[{src:"assets/renders/ogr-blender-wide.jpg",cap:"The two film screens at the far end of the hall, past the Worldslop machine and the Moving Castle (Blender render, OGR)"},{src:"assets/renders/ogr-blender-central.jpg",cap:"The film screens over the central lounge (Blender render, OGR)"}]
 },
 {id:"room",code:"16",group:"Exhibition",name:"The room",kind:"Exhibition · proposed installation at OGR",hidden:true,
  lede:"A physical installation: five play stations around a fingerprint-shaped deck, a hexagon of screens, two giant film walls, and inflatable creatures overhead.",
@@ -120,7 +120,7 @@ window.OW_PLACES={places:[
   {name:"Younes",role:"Simulation architecture",bio:["Building the server-side simulation: grid, cells, the micro agent life cycle and the data sent to every station, with a real-time 2D visualiser. Next: adding meso and macro variables to stabilise the simulation."]},
   {name:"Vincent Moulinet",role:"Producer · game design",bio:["Producer. Wrote the mission sheets for the team, runs the Notion task board, and shapes game design and sound: the castle as failed minigame, spatialised sound tied to the Black Hole's rising tension."]}
  ]}],
- draft:"Game jam photo (October) to come from Discord."
+ images:[{src:"assets/team/game-jam-2026-10.jpg",cap:"The team at the October 2026 game jam"}]
 },
 {id:"collaborators",code:"18",group:"People",name:"Collaborators",kind:"People · studios and artists",hidden:true,
  lede:"OVERWORLD is made with a studio for social swarmware, a post-binary type collective and a composer.",

@@ -281,11 +281,11 @@ function sections(list){return (list||[]).map(sec=>`${sec.h?`<h3>${esc(sec.h)}</
 function render(p){const im=p.images||[];
  pc.innerHTML=`<div class="kicker mono">${esc(p.code||"")} · ${esc(p.kind||"")}</div><h2>${esc(p.name)}</h2>
  ${p.lede?`<p class="lede">${esc(p.lede)}</p>`:""}
- ${p.video?fig(p.video.src,p.video.cap):(im[0]?fig(im[0].src,im[0].cap):"")}
+ ${p.frame?`<figure class="vid"><iframe src="${esc(p.frame.src)}" title="${esc(p.frame.cap||"")}" style="width:100%;aspect-ratio:16/10;height:auto;border:1px solid var(--ink);border-radius:14px;display:block" loading="lazy"></iframe>${p.frame.cap?`<figcaption>${esc(p.frame.cap)}</figcaption>`:""}</figure>`:p.video?fig(p.video.src,p.video.cap):(im[0]?fig(im[0].src,im[0].cap):"")}
  ${(p.body||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
  ${p.tags?`<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
  ${vids(p.videos)}
- ${(p.video?im:im.slice(1)).length?`<div class="grid ${esc(p.grid||"")}">${(p.video?im:im.slice(1)).map(m=>fig(m.src,m.cap)).join("")}</div>`:""}
+ ${((p.video||p.frame)?im:im.slice(1)).length?`<div class="grid ${esc(p.grid||"")}">${((p.video||p.frame)?im:im.slice(1)).map(m=>fig(m.src,m.cap)).join("")}</div>`:""}
  ${p.msw?`<div class="frame msw"><span class="lbl">From Medium Sized World</span>${p.msw.strip?`<div class="strip">${p.msw.strip.map((u,k)=>`<img src="${esc(u)}" alt="Round ${k+1}" loading="lazy" data-zoom>`).join("")}</div><figcaption>${esc(p.msw.cap||"")}</figcaption>`:""}${p.msw.img?fig(p.msw.img,p.msw.cap):""}${p.msw.text.map(t=>`<p>${esc(t)}</p>`).join("")}<div class="links"><a href="../">Open Medium Sized World →</a></div></div>`:""}
  ${sections(p.sections)}
  ${p.quote?`<p class="q">${esc(p.quote)}</p>`:""}

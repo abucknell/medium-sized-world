@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The worlding tidepool</title>
+<style>html,body{margin:0;height:100%;background:#0a1f3d;overflow:hidden}canvas{display:block;width:100%;height:100%;cursor:pointer}</style></head>
+<body><canvas id="c" aria-label="An animated, toon-shaded tidepool: a world within a world"></canvas>
+<script>
+// The worlding tidepool: a toon-shaded rock pool, a world within a world. Click to drop a pebble.
+const cv=document.getElementById("c"),g=cv.getContext("2d");
+let W,H,DPR;function size(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener("resize",size);size();
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const INK="#06221b",STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// blob shape: radius perturbed by a few sine harmonics
+function blob(cx,cy,r,k,ph,amp=.14){const pts=[];for(let i=0;i<k;i++){const a=i/k*Math.PI*2;const rr=r*(1+amp*Math.sin(a*3+ph)+amp*.6*Math.sin(a*5+ph*1.7)+amp*.4*Math.sin(a*2-ph));pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.78])}return pts}
+function path(pts){g.beginPath();pts.forEach(([x,y],i)=>{const [nx,ny]=pts[(i+1)%pts.length];const mx=(x+nx)/2,my=(y+ny)/2;i?g.quadraticCurveTo(x,y,mx,my):g.moveTo(mx,my)});g.closePath()}
+// scene, in unit coords (0..1 of a 16:10 frame)
+const rocks=[];for(let i=0;i<30;i++){const a=i/30*Math.PI*2+rnd()*.2;const d=.405+rnd()*.03;rocks.push({x:.5+Math.cos(a)*d,y:.5+Math.sin(a)*d*.8,r:.045+rnd()*.035,ph:rnd()*6,tone:rnd()})}
+const pebbles=[];for(let i=0;i<40;i++){const a=rnd()*Math.PI*2,d=Math.sqrt(rnd())*.3;pebbles.push({x:.5+Math.cos(a)*d,y:.5+Math.sin(a)*d*.72,r:.006+rnd()*.012,c:["#c9b98f","#9db3a6","#e8dfc6","#7f9a8c"][i%4]})}
+const anem=[];for(let i=0;i<9;i++){const a=rnd()*Math.PI*2,d=.12+rnd()*.2;anem.push({x:.5+Math.cos(a)*d,y:.5+Math.sin(a)*d*.72,r:.022+rnd()*.018,c:["#ff7aa8","#ffb347","#c58bff","#ff6b5a"][i%4],ph:rnd()*6,n:9+Math.floor(rnd()*5)})}
+const kelp=[];for(let i=0;i<14;i++){const a=rnd()*Math.PI*2,d=.27+rnd()*.07;kelp.push({x:.5+Math.cos(a)*d,y:.5+Math.sin(a)*d*.75,len:.06+rnd()*.07,ph:rnd()*6,c:rnd()<.5?"#3fae6a":"#7fd36b"})}
+const stars=[];for(let i=0;i<3;i++){const a=rnd()*Math.PI*2,d=.18+rnd()*.12;stars.push({x:.5+Math.cos(a)*d,y:.5+Math.sin(a)*d*.72,r:.022,rot:rnd()*6})}
+const SPR=["physalia","trilobite","roach","mole","swift"].map(n=>{const im=new Image();im.src=`../chars/${n}-run.png`;return {n,im}});
+const crit=SPR.map((s,i)=>({...s,x:.5+(rnd()-.5)*.4,y:.5+(rnd()-.5)*.3,vx:(rnd()-.5)*.02,vy:(rnd()-.5)*.015,sz:s.n==="physalia"?.09:s.n==="swift"?.07:.06,ph:rnd()*6}));
+const ripples=[];cv.addEventListener("click",e=>{const r=cv.getBoundingClientRect();ripples.push({x:(e.clientX-r.left)/W,y:(e.clientY-r.top)/H,t:0})});
+function toonFill(pts,cols,sc=1){// flat cel bands: dark base, mid, highlight offset up-left
+  path(pts);g.fillStyle=cols[0];g.fill();
+  g.save();path(pts);g.clip();g.translate(-sc*4,-sc*4);path(pts);g.fillStyle=cols[1];g.fill();g.translate(-sc*5,-sc*5);path(pts.map(([x,y])=>[x*.97+ (pts.reduce((a,p)=>a+p[0],0)/pts.length)*.03,y]));g.fillStyle=cols[2];g.globalAlpha=.9;g.fill();g.restore();
+  path(pts);g.strokeStyle=INK;g.lineWidth=3;g.stroke()}
+function frame(ms){const t=STILL?0:ms/1000;const S=Math.min(W/1.6,H),ox=(W-S*1.6)/2,oy=(H-S)/2;const X=u=>ox+u*S*1.6,Y=v=>oy+v*S,R=r=>r*S*1.6;
+ g.fillStyle="#0a1f3d";g.fillRect(0,0,W,H);
+ // sand rim
+ path(blob(X(.5),Y(.5),R(.47),40,1.2,.06));g.fillStyle="#cdbf94";g.fill();g.strokeStyle=INK;g.lineWidth=3;g.stroke();
+ // pool water, posterized depth bands
+ const pool=blob(X(.5),Y(.5),R(.37),48,.4,.07);
+ g.save();path(pool);g.clip();
+ const bands=["#0f6f6a","#11807a","#16958a","#1fae98","#33c7a9"];
+ bands.forEach((c,i)=>{path(blob(X(.5+.01*i),Y(.5-.012*i),R(.37*(1-i*.17)),40,.4+i*.3,.08));g.fillStyle=c;g.fill()});
+ // pebbles + starfish on the floor
+ pebbles.forEach(p=>{g.beginPath();g.ellipse(X(p.x),Y(p.y),R(p.r),R(p.r)*.7,0,0,7);g.fillStyle=p.c;g.fill();g.lineWidth=1.5;g.strokeStyle=INK;g.stroke()});
+ stars.forEach(s=>{g.save();g.translate(X(s.x),Y(s.y));g.rotate(s.rot+Math.sin(t*.3)*.05);g.beginPath();for(let i=0;i<10;i++){const a=i/10*Math.PI*2,r=R(s.r)*(i%2?.42:1);g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fillStyle="#ff8a3d";g.fill();g.lineWidth=2;g.strokeStyle=INK;g.stroke();g.restore()});
+ // caustics: wobbly light lines, two-tone
+ g.lineCap="round";for(let k=0;k<2;k++){g.strokeStyle=k?"rgba(220,255,240,.55)":"rgba(150,240,220,.35)";g.lineWidth=k?2:4;
+  for(let i=0;i<14;i++){g.beginPath();const y0=.2+i*.045;for(let s=0;s<=24;s++){const u=.12+s/24*.76;const v=y0+.012*Math.sin(u*18+t*1.3+i*1.7+k)+.008*Math.sin(u*7-t*.9+i);s?g.lineTo(X(u),Y(v)):g.moveTo(X(u),Y(v))}g.setLineDash([R(.02),R(.035)]);g.lineDashOffset=-t*20*(i%2?1:-1);g.stroke()}}
+ g.setLineDash([]);
+ // anemones
+ anem.forEach(a=>{const cx=X(a.x),cy=Y(a.y),r=R(a.r);for(let i=0;i<a.n;i++){const ang=i/a.n*Math.PI*2,w=Math.sin(t*2+a.ph+i)*.35;g.beginPath();g.moveTo(cx,cy);const ex=cx+Math.cos(ang+w*.3)*r*1.9,ey=cy+Math.sin(ang+w*.3)*r*1.5;g.quadraticCurveTo(cx+Math.cos(ang-w)*r*1.3,cy+Math.sin(ang-w)*r,ex,ey);g.strokeStyle=INK;g.lineWidth=r*.42;g.stroke();g.strokeStyle=a.c;g.lineWidth=r*.25;g.stroke();g.beginPath();g.arc(ex,ey,r*.16,0,7);g.fillStyle="#fff3";g.fill()}
+  g.beginPath();g.arc(cx,cy,r*.55,0,7);g.fillStyle=a.c;g.fill();g.lineWidth=2;g.strokeStyle=INK;g.stroke();g.beginPath();g.arc(cx-r*.15,cy-r*.15,r*.18,0,7);g.fillStyle="#fff8";g.fill()});
+ // creatures drifting in the pool
+ crit.forEach(c=>{if(!STILL){c.x+=c.vx*.016;c.y+=c.vy*.016;const dx=c.x-.5,dy=(c.y-.5)/.72;if(Math.hypot(dx,dy)>.26){c.vx-=dx*.02;c.vy-=dy*.02}c.vx=Math.max(-.03,Math.min(.03,c.vx+(Math.random()-.5)*.002));c.vy=Math.max(-.02,Math.min(.02,c.vy+(Math.random()-.5)*.002))}
+  if(!c.im.complete||!c.im.naturalWidth)return;const w=R(c.sz),h=w*c.im.naturalHeight/c.im.naturalWidth,bob=Math.sin(t*1.5+c.ph)*R(.004);
+  g.save();g.translate(X(c.x),Y(c.y)+bob);g.globalAlpha=.25;g.beginPath();g.ellipse(R(.01),h*.5,w*.42,h*.12,0,0,7);g.fillStyle="#04302a";g.fill();g.globalAlpha=1;g.rotate(Math.sin(t+c.ph)*.06);g.scale(c.vx<0?-1:1,1);g.drawImage(c.im,-w/2,-h/2,w,h);g.restore()});
+ // ripples
+ for(const r of ripples){r.t+=.016;for(let k=0;k<3;k++){const rr=R(.01+r.t*.08-k*.02);if(rr<=0)continue;g.beginPath();g.ellipse(X(r.x),Y(r.y),rr,rr*.72,0,0,7);g.strokeStyle=`rgba(230,255,245,${Math.max(0,.8-r.t*.5)})`;g.lineWidth=2;g.stroke()}}
+ while(ripples.length&&ripples[0].t>1.8)ripples.shift();
+ // surface glints
+ for(let i=0;i<10;i++){const u=.25+((i*.137+t*.01)%1)*.5,v=.3+((i*.29)%1)*.4,a=.5+.5*Math.sin(t*2+i);g.fillStyle=`rgba(255,255,255,${.5*a})`;g.save();g.translate(X(u),Y(v));g.rotate(-.5);g.fillRect(-R(.008),-1.5,R(.016),3);g.restore()}
+ g.restore();
+ path(pool);g.strokeStyle=INK;g.lineWidth=4;g.stroke();path(pool);g.strokeStyle="rgba(230,255,245,.6)";g.lineWidth=1.5;g.setLineDash([6,9]);g.stroke();g.setLineDash([]);
+ // kelp along the edge
+ kelp.forEach(k=>{const x=X(k.x),y=Y(k.y);g.beginPath();g.moveTo(x,y);for(let s=1;s<=6;s++){const f=s/6;g.lineTo(x+Math.sin(t*1.4+k.ph+f*3)*R(.012)*f,y-R(k.len)*f)}g.lineCap="round";g.strokeStyle=INK;g.lineWidth=R(.012);g.stroke();g.strokeStyle=k.c;g.lineWidth=R(.006);g.stroke()});
+ // rocks, cel shaded
+ rocks.forEach(r=>{const pts=blob(X(r.x),Y(r.y),R(r.r),18,r.ph,.18);const c=r.tone<.33?["#2c3e38","#4b6359","#7d9488"]:r.tone<.66?["#34433f","#56685f","#8fa197"]:["#2a3a3a","#46595a","#7a8e8c"];toonFill(pts,c,S/500);
+  // white sketch marks, like the map
+  g.strokeStyle="rgba(255,255,255,.7)";g.lineWidth=1.3;g.beginPath();const cx=X(r.x),cy=Y(r.y),rr=R(r.r);g.moveTo(cx-rr*.4,cy-rr*.2);g.quadraticCurveTo(cx-rr*.1,cy-rr*.45,cx+rr*.25,cy-rr*.35);g.stroke()});
+ // barnacles
+ g.fillStyle="#f1ead6";rocks.forEach((r,i)=>{if(i%3)return;for(let k=0;k<4;k++){g.beginPath();g.arc(X(r.x)+R(.012)*k-R(.02),Y(r.y)+R(.01)*(k%2),R(.005),0,7);g.fill();g.lineWidth=1;g.strokeStyle=INK;g.stroke()}});
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
