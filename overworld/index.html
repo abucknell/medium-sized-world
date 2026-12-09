@@ -42,21 +42,21 @@ a{color:inherit}
 @keyframes bang{0%{transform:translate(-50%,10%) scale(.2);opacity:0}15%{transform:translate(-50%,-30%) scale(1.25);opacity:1}30%{transform:translate(-50%,-30%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-60%) scale(1);opacity:0}}
 @keyframes heart{0%{transform:translate(-50%,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-140%) scale(1);opacity:0}}
 .runner.spot-on .nm{opacity:1}.runner.spot-on img{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 2px #6ff09a)}
-#cast{position:fixed;left:20px;top:50%;transform:translateY(-50%);max-height:calc(100vh - 140px);overflow:auto;z-index:10;width:150px;background:#fff;border:1px solid var(--ink);box-shadow:0 2px 0 var(--ink);border-radius:18px;padding:10px 12px 12px;transition:opacity .3s}
+#cast{position:fixed;left:20px;top:50%;transform:translateY(-50%);max-height:calc(100vh - 60px);overflow:auto;z-index:10;width:176px;box-sizing:border-box;background:#fff;border:1px solid var(--ink);box-shadow:0 2px 0 var(--ink);border-radius:18px;padding:14px 14px 16px;transition:opacity .3s}
 #cast .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;background:none;border:0;padding:0;width:100%;font:inherit;color:inherit}
 #cast .hd b{font-weight:500;font-size:15px}
 #cast .tabs{display:flex;flex-direction:column;gap:5px;margin:8px 0 8px}
 #cast .tabs button{flex:1;border:1px solid var(--ink);background:#fff;border-radius:999px;padding:2px 0;cursor:pointer;font:400 11.5px "JetBrains Mono",monospace}
 #cast .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
 #cast .ctl{font:400 10.5px/1.3 "JetBrains Mono",monospace;color:var(--green);margin:2px 0 4px}
-#cast p{margin:0 0 8px;font-size:12.5px;line-height:1.35}
-#cast .roster{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-#cast .roster button{width:100%;aspect-ratio:1;height:auto;border:1px solid #d6dbe6;border-radius:10px;background:#f4f6fa;padding:3px;cursor:pointer}
+#cast p{margin:0 0 12px;font-size:12.5px;line-height:1.45}
+#cast .roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0 6px}
+#cast .roster button{width:100%;min-width:0;box-sizing:border-box;aspect-ratio:1;height:auto;border:1px solid #d6dbe6;border-radius:10px;background:#f4f6fa;padding:3px;cursor:pointer}
 #cast .roster button:hover{border-color:var(--ink)}
 #cast .roster img{width:100%;height:100%;object-fit:contain}
 #cast .chips{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 #cast .chips span{border:1px solid var(--ink);border-radius:999px;padding:1px 9px;font-size:12.5px}
-#cast .more{display:inline-block;margin-top:8px;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:1px 10px;background:#fff;cursor:pointer;font:400 11px "JetBrains Mono",monospace}
+#cast .more{display:block;width:100%;box-sizing:border-box;text-align:center;white-space:nowrap;margin-top:12px;padding:4px 6px !important;line-height:1.3;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:1px 10px;background:#fff;cursor:pointer;font:400 10.5px "JetBrains Mono",monospace}
 #cast.min .bd{display:none}
 #cast .tg{font:400 13px "JetBrains Mono",monospace}
 @media (max-width:900px){body.reading #cast{opacity:0;pointer-events:none}}
@@ -171,7 +171,7 @@ function apply(){world.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
  world.style.setProperty("--rw",`${Math.max(34,Math.min(42*inv,150))}px`);}
 function clamp(){const vw=innerWidth,vh=innerHeight,sw=W*s,sh=H*s;
  tx=sw<vw?(vw-sw)/2:Math.min(0,Math.max(vw-sw,tx));ty=sh<vh?(vh-sh)/2:Math.min(0,Math.max(vh-sh,ty));}
-function fit(){const L=innerWidth>900?184:0,aw=innerWidth-L;minS=Math.min(aw/W,innerHeight/H);return {s:minS,tx:L+(aw-W*minS)/2,ty:(innerHeight-H*minS)/2}}
+function fit(){const L=innerWidth>900?200:0,aw=innerWidth-L;minS=Math.min(aw/W,innerHeight/H);return {s:minS,tx:L+(aw-W*minS)/2,ty:(innerHeight-H*minS)/2}}
 function flyTo(t,ms=1100){if(anim)cancelAnimationFrame(anim);if(STILL){s=t.s;tx=t.tx;ty=t.ty;clamp();apply();return}
  const a={s,tx,ty},t0=performance.now(),e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
  (function step(now){const k=Math.min(1,(now-t0)/ms),q=e(k);s=a.s+(t.s-a.s)*q;tx=a.tx+(t.tx-a.tx)*q;ty=a.ty+(t.ty-a.ty)*q;apply();if(k<1)anim=requestAnimationFrame(step);else{clamp();apply()}})(t0);}
@@ -316,7 +316,36 @@ document.getElementById("zin").onclick=()=>zoomAt(1.4,innerWidth/2,innerHeight/2
 document.getElementById("zout").onclick=()=>zoomAt(1/1.4,innerWidth/2,innerHeight/2);
 addEventListener("resize",()=>{fit();clamp();apply()});
 
-function start(){W=img.naturalWidth;H=img.naturalHeight;world.style.width=W+"px";world.style.height=H+"px";const f=fit();s=f.s;tx=f.tx;ty=f.ty;apply();build();apply();
+/* animated dither: ocean swell + grass shudder */
+function dither(){
+ const C=5,M=1000,cw=Math.round((W+2*M)/C),ch=Math.round((H+2*M)/C),off=M/C;
+ const cv=document.createElement("canvas");cv.id="dith";cv.width=cw;cv.height=ch;
+ cv.style.cssText=`position:absolute;left:${-M}px;top:${-M}px;width:${W+2*M}px;height:${H+2*M}px;pointer-events:none;image-rendering:pixelated`;
+ img.after(cv);const ctx=cv.getContext("2d"),id=ctx.createImageData(cw,ch),d=new Uint32Array(id.data.buffer);
+ const mi=new Image();mi.src="assets/miro/map-mask.png";
+ mi.onload=()=>{
+  const mc=document.createElement("canvas");mc.width=mi.width;mc.height=mi.height;const mx=mc.getContext("2d");mx.drawImage(mi,0,0);
+  const md=mx.getImageData(0,0,mi.width,mi.height).data,T=new Uint8Array(cw*ch),hs=new Float32Array(cw*ch);
+  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=y*cw+x,u=x-off,v=y-off;let t=1;
+   if(u>=0&&v>=0&&u<mi.width&&v<mi.height){const k=(v*mi.width+u)*4;t=md[k]>127?1:md[k+1]>127?2:0}
+   T[i]=t;hs[i]=((Math.sin(x*12.9898+y*78.233)*43758.5453)%1+1)%1}
+  const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(b=>(b+.5)/16);
+  const le=new Uint8Array(new Uint32Array([1]).buffer)[0]===1,px=(r,g,b,a)=>le?(a<<24|b<<16|g<<8|r)>>>0:(r<<24|g<<16|b<<8|a)>>>0;
+  const WAVE=px(90,140,215,120),FOAM=px(190,215,255,150),G1=px(170,255,140,105),G2=px(0,40,10,120);
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let last=0;
+  function frame(now){
+   if(!still)requestAnimationFrame(frame);
+   if(document.hidden||now-last<110)return;last=now;const t=now/1000,tick=Math.floor(t*6);d.fill(0);
+   for(let y=0;y<ch;y++){const by=(y&3)*4;for(let x=0;x<cw;x++){const i=y*cw+x,ty=T[i];if(!ty)continue;const b=B[by+(x&3)];
+    if(ty===1){const c=Math.sin(y*.42+1.8*Math.sin(x*.055+t*.6)+.9*Math.sin(x*.017-t*.3)-t*1.8),m=.5+.5*Math.sin(x*.026-y*.019+t*.35);
+     const v=c*m;if(v>.36+b*.55)d[i]=v>.62+b*.3?FOAM:WAVE}
+    else{const gust=Math.sin(x*.05+y*.018-t*1.6)*.5+.5,h=hs[i];
+     const sh=gust>.55?((tick+(h*4|0))&1):0,j=i+(sh?1:0);const hh=j<hs.length?hs[j]:h;
+     if(hh<.07)d[i]=G1;else if(hh>.95&&((x+y+tick)&1))d[i]=G2}}}
+   ctx.putImageData(id,0,0)}
+  requestAnimationFrame(frame)}}
+
+function start(){W=img.naturalWidth;H=img.naturalHeight;world.style.width=W+"px";world.style.height=H+"px";dither();const f=fit();s=f.s;tx=f.tx;ty=f.ty;apply();build();apply();
  const h=location.hash.slice(1),k=P.places.findIndex(p=>p.id===h);if(k>=0)setTimeout(()=>go(k),400);}
 addEventListener("hashchange",()=>{const k=P.places.findIndex(p=>p.id===location.hash.slice(1));if(k>=0&&k!==cur)go(k)});
 if(img.complete&&img.naturalWidth)start();else img.onload=start;
