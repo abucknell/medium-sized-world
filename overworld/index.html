@@ -121,6 +121,11 @@ body.reading header{opacity:0}
 #panel .grid.contain-w img{aspect-ratio:2/3;object-fit:contain;background:#f2f2f2}
 #panel .grid.wide img{aspect-ratio:16/9}#panel .grid.wide figure:first-child{grid-column:1/-1}#panel .grid.wide figure:first-child img{aspect-ratio:auto;background:#fff}
 #panel .grid figcaption{margin-top:3px}
+#panel.brkmode{padding:0;overflow:hidden;background:#04101f}
+#panel.brkmode .x{position:absolute;right:24px;top:22px;float:none;z-index:3}
+#panel .brkfull{position:absolute;inset:0;background-size:cover;background-position:58% 62%;transform:scale(1);display:flex;align-items:center}
+#panel .brkfull::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,8,24,.15),rgba(0,8,24,.45))}
+#panel.brkmode .brk{position:relative;color:#fff;font-family:"LIDAR",monospace;font-size:clamp(64px,16vw,150px);line-height:.95;letter-spacing:.01em;margin:0;padding:0 28px;overflow-wrap:anywhere;text-shadow:0 0 18px rgba(0,10,30,.55)}
 .spot .lab{box-shadow:0 2px 0 var(--ink),0 0 0 5px rgba(255,255,255,.16),0 0 22px 10px rgba(2,14,36,.5)}
 #vp::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 55% 50%,transparent 55%,rgba(0,6,22,.35) 82%,rgba(0,4,16,.7) 100%);z-index:5}
 #panel .grid.cut img[src*="assets/chars/"]{background:radial-gradient(circle at 50% 55%,#2a3f66,#0d1730)}
@@ -196,7 +201,7 @@ body.reading header{opacity:0}
 <div id="coord" class="mono"></div>
 
 <script src="mc.js?v=20261209b"></script>
-<script src="places.js?v=20261209c"></script>
+<script src="places.js?v=20261209d"></script>
 <script>
 (()=>{
 const P=window.OW_PLACES, vp=document.getElementById("vp"), world=document.getElementById("world"), img=document.getElementById("mapimg");
@@ -323,9 +328,11 @@ const RES={anomaly:{src:"assets/chars/anomaly.jpg",n:"Anomalies"},castle:{src:"a
 function rt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/__(.+?)__/g,"<u>$1</u>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/\{\{(.+?)\}\}/g,'<span class="gt">$1</span>')}
 function sections(list){return (list||[]).map(sec=>`${sec.h?`<h3${sec.color?` style="color:${esc(sec.color)}"`:""}>${esc(sec.h)}</h3>`:""}${(sec.body||[]).map(t=>`<p>${rt(t)}</p>`).join("")}${vids(sec.videos)}${sec.images?`<div class="grid ${esc(sec.grid||"")}">${sec.images.map(m=>fig(m.src,m.cap)).join("")}</div>`:""}${sec.people?people(sec.people):""}${sec.embed?`<iframe src="${esc(sec.embed.src)}" style="${sec.embed.video?"width:100%;aspect-ratio:16/9;height:auto":`height:${sec.embed.h||120}px`}" loading="lazy" title="${esc(sec.embed.title||"")}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`:""}${sec.links?`<div class="links">${sec.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>`:""}`).join("")}
 function render(p){const im=p.images||[];
+ panel.classList.toggle("brkmode",!!p.brk);
+ if(p.brk){pc.innerHTML=`<div class="brkfull" style="background-image:url('${esc((im[0]||{}).src||"")}')"><div class="brk">${esc(p.brk)}</div></div>`;panel.scrollTop=0;return}
  const RB=p.accent==="rainbow";let rbk=0;const rb=x=>RB?[...x].map(c=>c===" "?" ":`<i style="font-style:normal;color:hsl(${(rbk++*29)%360} 85% 45%)">${esc(c)}</i>`).join(""):esc(x);
  pc.innerHTML=`<div class="kicker mono" style="color:${esc(RB?"inherit":(p.accent||"var(--green)"))}">${[p.code,...String(p.kind||"").split(/\s*·\s*/)].filter(Boolean).map(x=>`<span>${rb(x)}</span>`).join("")}</div>${p.brk?"":`<h2>${esc(p.name)}</h2>`}
- ${p.brk?`<div class="brk">${esc(p.brk)}</div>`:""}${p.lede?`<p class="lede">${rt(p.lede)}</p>`:""}
+ ${p.lede?`<p class="lede">${rt(p.lede)}</p>`:""}
  ${p.bubbles?`<div class="arena" id="arena" aria-label="Team members: click a bubble"></div><div class="pcard" id="pcard"><p class="mono hint">Click a bubble to meet them.</p></div>`:""}
  ${p.frame?`<figure class="vid"><iframe src="${esc(p.frame.src)}" title="${esc(p.frame.cap||"")}" style="width:100%;aspect-ratio:16/10;height:auto;border:1px solid var(--ink);border-radius:14px;display:block" loading="lazy"></iframe>${p.frame.cap?`<figcaption>${esc(p.frame.cap)}</figcaption>`:""}</figure>`:p.video?fig(p.video.src,p.video.cap):(im[0]?fig(im[0].src,im[0].cap):"")}
  ${(p.body||[]).map(t=>`<p>${rt(t)}</p>`).join("")}
