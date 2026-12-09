@@ -71,7 +71,7 @@ window.OW_PLACES={places:[
   {h:"Temperaments",body:["Each micro has a temperament, set between three poles: chaos or stability, adventure or home, language or mystery. A banana seeks stability; a swift seeks entropy. Swarming creatures (swift, banana, dog) drift toward language; ancient fossils (jellyfish, trilobite) toward mystery; the roach, the sprinkler and the drone are systems builders."]},
   {h:"Meso · touchpad + endless rotary encoder",body:["Artificial Cloud, Wind, Tectonics, Meadow. Played from a 2.5D map view: weather and ground that push whole populations of micros around."]},
   {h:"Macro · dial + heart-rate sensor",body:["The Sun, the Moon, the Black Hole. The most powerful agents are the ones players have least agency over: your pulse feeds the sky."]},
-  {h:"In engine",body:["Helen's models running in Unity with a toon shader, ready for the December playtest."],grid:"",images:[{src:"assets/chars/sheet-integ3.jpg",cap:"Swift on grass, in engine"},{src:"assets/chars/sheet-integ4.jpg",cap:"Robot Roach, in engine"},{src:"assets/chars/sheet-integ2.jpg",cap:"Swift over water"},{src:"assets/miro/trilobite-model.jpg",cap:"Trilobite RTX, 3D model"}]}
+  {h:"In engine",body:["Helen's models running in Unity with a toon shader, ready for the December playtest."],grid:"",images:[{src:"assets/chars/sheet-integ3.jpg",cap:"Swift on grass, in engine"},{src:"assets/chars/sheet-integ4.jpg",cap:"Robot Roach, in engine"},{src:"assets/chars/sheet-integ2.jpg",cap:"Swift over water"},{src:"assets/chars/sheet-trilo3.jpg",cap:"Trilobite RTX, 3D model"},{src:"assets/miro/roach-model.jpg",cap:"Robot Roach, 3D model"}]}
  ]
 },
 {id:"minigames",code:"11",group:"The game",name:"Minigames",kind:"Co-op play · purging anomalies",hidden:true,

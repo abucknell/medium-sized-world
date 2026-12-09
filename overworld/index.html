@@ -42,25 +42,25 @@ a{color:inherit}
 @keyframes bang{0%{transform:translate(-50%,10%) scale(.2);opacity:0}15%{transform:translate(-50%,-30%) scale(1.25);opacity:1}30%{transform:translate(-50%,-30%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-60%) scale(1);opacity:0}}
 @keyframes heart{0%{transform:translate(-50%,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-140%) scale(1);opacity:0}}
 .runner.spot-on .nm{opacity:1}.runner.spot-on img{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 2px #6ff09a)}
-#cast{position:fixed;left:24px;bottom:96px;z-index:10;width:292px;background:#fff;border:1px solid var(--ink);box-shadow:0 2px 0 var(--ink);border-radius:18px;padding:10px 12px 12px;transition:opacity .3s}
+#cast{position:fixed;left:20px;top:50%;transform:translateY(-50%);max-height:calc(100vh - 140px);overflow:auto;z-index:10;width:150px;background:#fff;border:1px solid var(--ink);box-shadow:0 2px 0 var(--ink);border-radius:18px;padding:10px 12px 12px;transition:opacity .3s}
 #cast .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;background:none;border:0;padding:0;width:100%;font:inherit;color:inherit}
 #cast .hd b{font-weight:500;font-size:15px}
-#cast .tabs{display:flex;gap:6px;margin:8px 0 6px}
+#cast .tabs{display:flex;flex-direction:column;gap:5px;margin:8px 0 8px}
 #cast .tabs button{flex:1;border:1px solid var(--ink);background:#fff;border-radius:999px;padding:2px 0;cursor:pointer;font:400 11.5px "JetBrains Mono",monospace}
 #cast .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
 #cast .ctl{font:400 10.5px/1.3 "JetBrains Mono",monospace;color:var(--green);margin:2px 0 4px}
-#cast p{margin:0 0 6px;font-size:13px;line-height:1.35}
-#cast .roster{display:flex;flex-wrap:wrap;gap:4px}
-#cast .roster button{width:44px;height:44px;border:1px solid #d6dbe6;border-radius:10px;background:#f4f6fa;padding:3px;cursor:pointer}
+#cast p{margin:0 0 8px;font-size:12.5px;line-height:1.35}
+#cast .roster{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#cast .roster button{width:100%;aspect-ratio:1;height:auto;border:1px solid #d6dbe6;border-radius:10px;background:#f4f6fa;padding:3px;cursor:pointer}
 #cast .roster button:hover{border-color:var(--ink)}
 #cast .roster img{width:100%;height:100%;object-fit:contain}
-#cast .chips{display:flex;flex-wrap:wrap;gap:4px}
+#cast .chips{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 #cast .chips span{border:1px solid var(--ink);border-radius:999px;padding:1px 9px;font-size:12.5px}
 #cast .more{display:inline-block;margin-top:8px;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:1px 10px;background:#fff;cursor:pointer;font:400 11px "JetBrains Mono",monospace}
 #cast.min .bd{display:none}
 #cast .tg{font:400 13px "JetBrains Mono",monospace}
 @media (max-width:900px){body.reading #cast{opacity:0;pointer-events:none}}
-@media (max-width:700px){#cast{width:auto;right:24px;bottom:84px}}
+@media (max-width:700px){#cast{top:auto;bottom:84px;transform:none}}
 @keyframes hop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-22%) rotate(3deg)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14%) rotate(4deg)}}
 /* Index drawer */
@@ -72,10 +72,10 @@ a{color:inherit}
 #idx button.it small{font-family:"JetBrains Mono",monospace;color:var(--soft);margin-right:8px;font-size:11px}
 #idx button.it:hover,#idx button.it.on{background:var(--hl)}
 /* Chrome */
-header{position:fixed;left:24px;top:20px;z-index:10;pointer-events:none;transition:opacity .4s;max-width:min(640px,calc(100vw - 48px))}
+header{position:fixed;right:28px;top:18px;z-index:10;pointer-events:none;transition:opacity .4s;max-width:min(680px,calc(100vw - 56px));text-align:right;display:flex;flex-direction:column;align-items:flex-end}
 @font-face{font-family:"LIDAR";src:url(assets/fonts/lidar-10.woff2) format("woff2");font-display:swap}
-header h1{color:#fff;margin:0;font:400 clamp(64px,8.4vw,128px)/.86 "LIDAR","Inter Tight",sans-serif;letter-spacing:0}
-header p{margin:14px 0 0;color:var(--ink);font-size:15px;font-weight:500;line-height:1.4;background:#fff;border:1px solid var(--ink);box-shadow:0 2px 0 var(--ink);padding:8px 14px;border-radius:16px;pointer-events:auto;max-width:440px}
+header h1{color:#fff;margin:0;font:400 clamp(48px,6.2vw,96px)/.9 "LIDAR","Inter Tight",sans-serif;letter-spacing:0;white-space:nowrap}
+header p{margin:14px 0 0;color:var(--ink);font-size:15px;font-weight:500;line-height:1.4;background:#fff;border:1px solid var(--ink);box-shadow:0 2px 0 var(--ink);padding:8px 14px;border-radius:16px;pointer-events:auto;max-width:370px;font-size:14px;text-align:left}
 header .back{pointer-events:auto;display:inline-block;margin-top:8px;text-decoration:none;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:2px 10px;background:#fff}
 .tour{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10;display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--ink);border-radius:999px;padding:6px 8px;box-shadow:0 2px 0 var(--ink)}
 .tour button{font:inherit;font-size:14px;border:1px solid var(--ink);background:#fff;border-radius:999px;padding:4px 14px;cursor:pointer}
@@ -132,7 +132,7 @@ body.reading header{opacity:0}
 <div id="vp"><div id="world"><img class="map" id="mapimg" alt="Hand-drawn OVERWORLD map" src="assets/miro/map.jpg"></div></div>
 
 <header>
- <h1>OVER<br>WORLD</h1>
+ <h1>OVERWORLD</h1>
  <p>A multiplayer, multiscalar world simulator co-authored by human and AI players. This is the game's map and a map of its research. Click on a place to enter it.</p>
  <a class="back mono" href="../">← Medium Sized World</a>
 </header>
@@ -169,7 +169,7 @@ function apply(){world.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
  world.style.setProperty("--rw",`${Math.max(34,Math.min(42*inv,150))}px`);}
 function clamp(){const vw=innerWidth,vh=innerHeight,sw=W*s,sh=H*s;
  tx=sw<vw?(vw-sw)/2:Math.min(0,Math.max(vw-sw,tx));ty=sh<vh?(vh-sh)/2:Math.min(0,Math.max(vh-sh,ty));}
-function fit(){minS=Math.min(innerWidth/W,innerHeight/H);return {s:minS,tx:(innerWidth-W*minS)/2,ty:(innerHeight-H*minS)/2}}
+function fit(){const L=innerWidth>900?184:0,aw=innerWidth-L;minS=Math.min(aw/W,innerHeight/H);return {s:minS,tx:L+(aw-W*minS)/2,ty:(innerHeight-H*minS)/2}}
 function flyTo(t,ms=1100){if(anim)cancelAnimationFrame(anim);if(STILL){s=t.s;tx=t.tx;ty=t.ty;clamp();apply();return}
  const a={s,tx,ty},t0=performance.now(),e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
  (function step(now){const k=Math.min(1,(now-t0)/ms),q=e(k);s=a.s+(t.s-a.s)*q;tx=a.tx+(t.tx-a.tx)*q;ty=a.ty+(t.ty-a.ty)*q;apply();if(k<1)anim=requestAnimationFrame(step);else{clamp();apply()}})(t0);}
@@ -202,7 +202,12 @@ function buildCast(){const box=document.getElementById("cast"),body=document.get
 const RUN=[];window.RUN=RUN;
 function runnersStart(list){
  const land=P.places.filter(p=>!p.hidden&&!p.far);
- const pick=r=>{const t=land[Math.floor(Math.random()*land.length)];return [t.x+(Math.random()*16-8),t.y+(Math.random()*12-4)-(r.fly?6:0)]};
+ // keep clear of the place bubbles: their boxes in map %, refreshed as the zoom changes
+ let BOX=[];const boxes=()=>{BOX=[...world.querySelectorAll(".spot")].map(el=>{const q=el.getBoundingClientRect(),pad=14;
+   return {x0:(q.left-pad-tx)/s/W*100,x1:(q.right+pad-tx)/s/W*100,y0:(q.top-pad-ty)/s/H*100,y1:(q.bottom+pad-ty)/s/H*100}})};
+ window.__boxes=()=>BOX;
+ const inBox=(x,y,a)=>{const hw=a?a.el.offsetWidth/2/W*100:0,hh=a?a.el.offsetHeight/H*100:0;return BOX.find(b=>x+hw>b.x0&&x-hw<b.x1&&y>b.y0&&y-hh<b.y1)};
+ const pick=r=>{let x,y;for(let k=0;k<14;k++){const t=land[Math.floor(Math.random()*land.length)];x=t.x+(Math.random()*20-10);y=t.y+(Math.random()*16-6)-(r.fly?6:0);if(!inBox(x,y,RUN[0]))break}return [x,y]};boxes();
  list.forEach((r,k)=>{const el=document.createElement("div");el.className="runner"+(r.fly?" fly":"");el.dataset.id=r.id;
   el.innerHTML=`<img src="assets/chars/${r.id}-run.png" alt="${esc(r.name)}"><span class="nm">${esc(r.name)}</span>`;
   if(r.scale)el.style.width=`calc(var(--rw,28px) * ${r.scale})`;world.appendChild(el);
@@ -213,8 +218,8 @@ function runnersStart(list){
  if(STILL)return;
  const cool=new Map(),key=(a,b)=>a.r.id<b.r.id?a.r.id+b.r.id:b.r.id+a.r.id;
  const pop=(a,txt,cls)=>{const s=document.createElement("span");s.className="emo "+cls;s.textContent=txt;s.style.left=(25+Math.random()*50)+"%";a.el.appendChild(s);setTimeout(()=>s.remove(),1500)};
- let last=performance.now();
- function step(now){const dt=Math.min(.05,(now-last)/1000);last=now;const asp=H/W||1;
+ let last=performance.now(),lastBox=0;boxes();
+ function step(now){if(now-lastBox>400){boxes();lastBox=now}const dt=Math.min(.05,(now-last)/1000);last=now;const asp=H/W||1;
   for(const a of RUN){
    if(a.state==="rest"&&now>a.until){[a.tx,a.ty]=pick(a.r);a.state="glide"}
    if(a.state==="bundle"&&now>a.until){a.state="glide";[a.tx,a.ty]=pick(a.r);a.mate=null}
@@ -226,6 +231,9 @@ function runnersStart(list){
     else{const want=Math.min(sp,d*1.2+.2);ax=(dx/d*want-a.vx)*1.6;ay=(dy/d*want/asp-a.vy)*1.6}
     if(a.state==="bundle"&&now>a.heart){pop(a,"💕","heart");a.heart=now+700+Math.random()*500}
    } else {ax=-a.vx*2;ay=-a.vy*2}
+   const bx=inBox(a.x,a.y,a)||inBox(a.x+a.vx*1.2,a.y+a.vy*1.2,a);if(bx){const cx=(bx.x0+bx.x1)/2,cy=(bx.y0+bx.y1)/2,ex=(a.x-cx)/((bx.x1-bx.x0)/2||1),ey=(a.y-cy)/((bx.y1-bx.y0)/2||1);
+    if(Math.abs(ex)>Math.abs(ey)){ax+=Math.sign(ex||1)*16;a.vy*=.9}else{ay+=Math.sign(ey||1)*16*W/H;a.vx*=.9}
+    if(inBox(a.tx,a.ty,a)){[a.tx,a.ty]=pick(a.r)}if(a.state==="rest")a.until=Math.min(a.until,now+200)}
    a.vx+=ax*dt;a.vy+=ay*dt;a.x+=a.vx*dt;a.y+=a.vy*dt;}
   // collisions
   for(let i=0;i<RUN.length;i++)for(let j=i+1;j<RUN.length;j++){const a=RUN[i],b=RUN[j];
