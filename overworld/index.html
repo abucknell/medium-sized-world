@@ -116,6 +116,16 @@ body.reading header{opacity:0}
 #panel .grid.four{grid-template-columns:repeat(4,1fr)}
 #panel .grid figcaption{margin-top:3px}
 #panel h3{font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 10px;color:var(--green)}
+#panel .arena{position:relative;height:440px;border:1px solid var(--ink);border-radius:22px;overflow:hidden;margin:6px 0 12px;background:radial-gradient(circle at 30% 20%,#f3fff7,#e6f4ff 60%,#eef0ff)}
+#panel .bub{position:absolute;left:0;top:0;padding:0;border-radius:50%;border:3px solid #fff;cursor:pointer;background:var(--hl);box-shadow:0 0 0 2px var(--green),0 6px 14px rgba(0,40,20,.25),inset 0 0 0 1px rgba(255,255,255,.6);overflow:hidden;will-change:transform}
+#panel .bub img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+#panel .bub span{display:grid;place-items:center;width:100%;height:100%;font:500 22px "JetBrains Mono",monospace;color:var(--ink)}
+#panel .bub::after{content:"";position:absolute;left:16%;top:10%;width:34%;height:22%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);transform:rotate(-25deg);pointer-events:none}
+#panel .bub:hover,#panel .bub.on{box-shadow:0 0 0 3px var(--green),0 0 0 7px var(--hl),0 8px 18px rgba(0,40,20,.3)}
+#panel .pcard{min-height:70px;margin-bottom:18px}
+#panel .pcard .hint{color:var(--soft);font-size:12px;margin:0}
+#panel .person .credit{color:var(--soft);font-size:12px}
+#panel .grid.small-one{grid-template-columns:minmax(0,320px)}
 #panel .people{display:grid;gap:12px;margin:0 0 16px}
 #panel .person{display:grid;grid-template-columns:84px 1fr;gap:14px;border:1px solid var(--ink);border-radius:16px;padding:12px}
 #panel .person .av{width:84px;height:84px;border-radius:50%;object-fit:cover;border:1px solid var(--ink);background:var(--hl);display:grid;place-items:center;font-size:26px;font-weight:300}
@@ -284,6 +294,7 @@ function sections(list){return (list||[]).map(sec=>`${sec.h?`<h3>${esc(sec.h)}</
 function render(p){const im=p.images||[];
  pc.innerHTML=`<div class="kicker mono">${esc(p.code||"")} · ${esc(p.kind||"")}</div><h2>${esc(p.name)}</h2>
  ${p.lede?`<p class="lede">${esc(p.lede)}</p>`:""}
+ ${p.bubbles?`<div class="arena" id="arena" aria-label="Team members: click a bubble"></div><div class="pcard" id="pcard"><p class="mono hint">Click a bubble to meet them.</p></div>`:""}
  ${p.frame?`<figure class="vid"><iframe src="${esc(p.frame.src)}" title="${esc(p.frame.cap||"")}" style="width:100%;aspect-ratio:16/10;height:auto;border:1px solid var(--ink);border-radius:14px;display:block" loading="lazy"></iframe>${p.frame.cap?`<figcaption>${esc(p.frame.cap)}</figcaption>`:""}</figure>`:p.video?fig(p.video.src,p.video.cap):(im[0]?fig(im[0].src,im[0].cap):"")}
  ${(p.body||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
  ${p.tags?`<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
@@ -296,7 +307,27 @@ function render(p){const im=p.images||[];
  ${p.links?`<div class="links">${p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>`:""}
  ${p.draft?`<p class="draft">${esc(p.draft)}</p>`:""}`;
  pc.querySelectorAll("[data-zoom]").forEach(i=>i.onclick=()=>{lb.querySelector("img").src=i.src;lb.classList.add("on")});
- panel.scrollTop=0;}
+ arena(p.bubbles);panel.scrollTop=0;}
+let arenaRAF=0;
+function arena(list){cancelAnimationFrame(arenaRAF);const A=document.getElementById("arena");if(!A||!list)return;const card=document.getElementById("pcard");
+ const W=()=>A.clientWidth,H=()=>A.clientHeight;
+ const B=list.map((m,k)=>{const d=m.lead?118:92;const el=document.createElement("button");el.className="bub"+(m.lead?" lead":"");el.style.width=el.style.height=d+"px";el.title=m.name;
+  el.innerHTML=m.img?`<img src="${esc(m.img)}" alt="${esc(m.name)}">`:`<span>${esc(m.name.split(/\s+/).map(w=>w[0]).slice(0,2).join(""))}</span>`;
+  A.appendChild(el);const a=k*2.399;return {el,m,d,r:d/2,x:60+((k*137)%Math.max(1,W()-120)),y:60+((k*89)%Math.max(1,H()-120)),vx:Math.cos(a)*.55,vy:Math.sin(a)*.55,ph:k}});
+ const show=b=>{B.forEach(o=>o.el.classList.toggle("on",o===b));const m=b.m;
+  card.innerHTML=`<div class="person">${m.img?`<img class="av" src="${esc(m.img)}" alt="${esc(m.name)}">`:`<span class="av">${esc(m.name.split(/\s+/).map(w=>w[0]).slice(0,2).join(""))}</span>`}<div><b>${esc(m.name)}</b><div class="role mono">${esc(m.role||"")}</div>${(m.bio||[]).map(t=>`<p>${esc(t)}</p>`).join("")}${m.credit?`<p class="credit">${esc(m.credit)}</p>`:""}${m.links?`<div class="links">${m.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>`:""}</div></div>`};
+ B.forEach(b=>b.el.onclick=()=>{show(b);b.vx*=-1;b.vy*=-1});
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let t0=performance.now();
+ function step(now){const w=W(),h=H(),t=(now-t0)/1000;
+  for(const b of B){if(!still){b.x+=b.vx;b.y+=b.vy}
+   if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)}if(b.x>w-b.r){b.x=w-b.r;b.vx=-Math.abs(b.vx)}
+   if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)}if(b.y>h-b.r){b.y=h-b.r;b.vy=-Math.abs(b.vy)}}
+  for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],c=B[j],dx=c.x-a.x,dy=c.y-a.y,dd=Math.hypot(dx,dy)||1,min=a.r+c.r+4;
+   if(dd<min){const nx=dx/dd,ny=dy/dd,ov=(min-dd)/2;a.x-=nx*ov;a.y-=ny*ov;c.x+=nx*ov;c.y+=ny*ov;
+    const p=(a.vx-c.vx)*nx+(a.vy-c.vy)*ny;if(p>0){a.vx-=p*nx;a.vy-=p*ny;c.vx+=p*nx;c.vy+=p*ny}}}
+  for(const b of B){const bob=still?1:1+Math.sin(t*2.2+b.ph)*.035;b.el.style.transform=`translate(${b.x-b.r}px,${b.y-b.r}px) scale(${bob})`}
+  if(document.body.contains(A))arenaRAF=requestAnimationFrame(step)}
+ arenaRAF=requestAnimationFrame(step)}
 function go(i){cur=(i+P.places.length)%P.places.length;const p=P.places[cur];
  document.querySelectorAll(".spot").forEach(el=>el.classList.toggle("on",+el.dataset.i===cur));
  render(p);panel.classList.add("open");document.body.classList.add("reading");focus(p);document.getElementById("ix").textContent=`${cur+1} / ${P.places.length}`;history.replaceState(null,"","#"+p.id);}
