@@ -121,7 +121,7 @@ body.reading header{opacity:0}
 #panel .person p{margin:0 0 6px;font-size:14.5px;line-height:1.45}
 #panel .person .links a{font-size:12.5px;padding:1px 9px}
 #panel iframe{width:100%;border:0;border-radius:14px;margin:0 0 16px}
-#panel .vid video{background:#000}
+#panel .vid video{background:#000;max-height:64vh;width:100%;object-fit:contain}
 #panel .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:4px}#panel .strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;cursor:zoom-in;display:block}
 #panel .draft{border:1px dashed var(--soft);border-radius:12px;padding:8px 12px;color:var(--soft);font-size:13px}
 .lb{position:fixed;inset:0;background:rgba(13,13,13,.92);z-index:40;display:none;place-items:center;padding:4vw;cursor:zoom-out}
@@ -188,7 +188,7 @@ function build(){P.places.forEach((p,i)=>{if(p.hidden)return;const b=document.cr
 
 // Character list: the three scales, bottom left
 const CAST=[
- {ctl:"arcade joystick + pinball plunger",t:"You start small. Nine creatures by Helen, each with a temperament. Click one to find it on the map.",micro:true},
+ {ctl:"arcade joystick + pinball plunger",t:"You start small. Nine creatures, each with a temperament. Click one to find it on the map.",micro:true},
  {ctl:"touchpad + endless rotary encoder",t:"Leap up a scale: weather and ground that push whole populations of micros around, played from a 2.5D map view.",chips:["Artificial Cloud","Wind","Tectonics","Meadow"]},
  {ctl:"dial + heart-rate sensor",t:"The most powerful agents, and the ones players have least agency over: your pulse feeds the sky.",chips:["The Sun","The Moon","The Black Hole"]}];
 function buildCast(){const box=document.getElementById("cast"),body=document.getElementById("castbody"),tabs=[...box.querySelectorAll(".tabs button")];
