@@ -119,6 +119,12 @@ body.reading header{opacity:0}
 #panel .grid.tall img{aspect-ratio:9/16}
 #panel .grid.four{grid-template-columns:repeat(4,1fr)}
 #panel .grid figcaption{margin-top:3px}
+#panel .carw{position:relative;margin-bottom:16px}
+#panel .grid.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0;padding-bottom:6px;scrollbar-width:thin}
+#panel .grid.car figure{flex:0 0 46%;scroll-snap-align:start}
+#panel .grid.car img{aspect-ratio:1/1;object-fit:cover;background:#000}
+#panel .carw button{position:absolute;top:calc(50% - 30px);width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:#fff;cursor:pointer;font:16px/1 monospace;z-index:2}
+#panel .carw .cp{left:-8px}#panel .carw .cn{right:-8px}
 #panel h3{font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 10px;color:var(--green)}
 #panel .arena{position:relative;height:440px;border:1px solid var(--ink);border-radius:22px;overflow:hidden;margin:6px 0 12px;background:radial-gradient(circle at 30% 20%,#f3fff7,#e6f4ff 60%,#eef0ff)}
 #panel .bub{position:absolute;left:0;top:0;padding:0;border-radius:50%;border:3px solid #fff;cursor:pointer;background:var(--hl);box-shadow:0 0 0 2px var(--green),0 6px 14px rgba(0,40,20,.25),inset 0 0 0 1px rgba(255,255,255,.6);overflow:hidden;will-change:transform}
@@ -313,6 +319,7 @@ function render(p){const im=p.images||[];
  ${p.links?`<div class="links">${p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>`:""}
  ${p.draft?`<p class="draft">${esc(p.draft)}</p>`:""}`;
  pc.querySelectorAll("img[data-zoom],video").forEach(i=>{if(i.tagName==="IMG"||!i.controls){i.style.cursor="zoom-in";i.onclick=()=>lbOpen(i)}else i.addEventListener("dblclick",e=>{e.preventDefault();lbOpen(i)})});
+ pc.querySelectorAll(".grid.car").forEach(g=>{const w=document.createElement("div");w.className="carw";g.before(w);w.append(g);for(const [c,t,d] of [["cp","‹",-1],["cn","›",1]]){const b=document.createElement("button");b.className=c;b.textContent=t;b.setAttribute("aria-label",d<0?"Previous images":"Next images");b.onclick=()=>g.scrollBy({left:d*g.clientWidth*.92,behavior:"smooth"});w.append(b)}});
  arena(p.bubbles);panel.scrollTop=0;}
 let arenaRAF=0;
 function arena(list){cancelAnimationFrame(arenaRAF);const A=document.getElementById("arena");if(!A||!list)return;const card=document.getElementById("pcard");
