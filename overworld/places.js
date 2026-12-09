@@ -103,7 +103,7 @@ window.OW_PLACES={places:[
 {id:"films",code:"15",group:"The game",name:"Two world instances",kind:"The films · real-time cinema",hidden:true,
  lede:"Alongside the game run two filmic 'world instances': real-time cinematic simulations shot inside the game, unique to each playthrough.",
  body:["One follows the style of a nature documentary, wholly indifferent to the players. The other is a reality TV show, seen through the eyes of an 'art director', a human or an AI recording the drama. OVERWORLD uses the language, logic and genre tropes of time-based media to blur the line between play and film.","In the room they run on two LED walls: a 9:16 'art director' cut and a 16:9 nature documentary."],
- images:[{src:"assets/renders/ogr-04-front-wall-close.jpg",cap:"Front wall: the vertical film (render, OGR Binario 2)"},{src:"assets/renders/ogr-05-back-facade-close.jpg",cap:"Back facade: the horizontal film (render, OGR Binario 2)"}]
+ images:[{src:"assets/renders/ogr-04-front-wall-close.jpg",cap:"04 Front wall: the vertical film, playing the mine and graveyard world (render, OGR Binario 2)"},{src:"assets/renders/ogr-05-back-facade-close.jpg",cap:"05 Back facade: the horizontal film, playing the Fingerprint Forest world (render)"},{src:"assets/renders/ogr-09-inflatables.jpg",cap:"09 Inflatables: the Moving Castle and the front wall film (render)"},{src:"assets/renders/ogr-11-bench-back.jpg",cap:"11 Bench, from behind, facing the back facade film (render)"}]
 },
 {id:"room",code:"16",group:"Exhibition",name:"The room",kind:"Exhibition · proposed installation at OGR",hidden:true,
  lede:"A physical installation: five play stations around a fingerprint-shaped deck, a hexagon of screens, two giant film walls, and inflatable creatures overhead.",
