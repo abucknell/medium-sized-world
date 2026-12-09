@@ -119,6 +119,7 @@ body.reading header{opacity:0}
 #panel .grid.three{grid-template-columns:1fr 1fr 1fr}
 #panel .grid.tall img{aspect-ratio:9/16}
 #panel .grid.four{grid-template-columns:repeat(4,1fr)}
+#panel .grid.album{display:block;columns:2;column-gap:10px}#panel .grid.album figure{break-inside:avoid;margin:0 0 12px}#panel .grid.album img{aspect-ratio:auto;height:auto}
 #panel .grid.contain-w img{aspect-ratio:2/3;object-fit:contain;background:#f2f2f2}
 #panel .grid.wide img{aspect-ratio:16/9}#panel .grid.wide figure:first-child{grid-column:1/-1}#panel .grid.wide figure:first-child img{aspect-ratio:auto;background:#fff}
 #panel .grid figcaption{margin-top:3px}
@@ -205,7 +206,7 @@ body.novig #vp::after{display:none}
 <div id="coord" class="mono"></div>
 
 <script src="mc.js?v=20261209b"></script>
-<script src="places.js?v=20261209k"></script>
+<script src="places.js?v=20261209l"></script>
 <script>
 (()=>{
 const P=window.OW_PLACES, vp=document.getElementById("vp"), world=document.getElementById("world"), img=document.getElementById("mapimg");
