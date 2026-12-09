@@ -197,10 +197,13 @@ function apply(){world.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
  const inv=1/s;document.querySelectorAll(".spot").forEach(el=>el.style.transform=`translate(-50%,-50%) scale(${Math.min(inv*1.0,6)})`);
  const c=document.getElementById("castle");if(c)c.style.setProperty("--cw",`${Math.max(34,Math.min(50*inv,190))}px`);
  world.style.setProperty("--rw",`${Math.max(34,Math.min(42*inv,150))}px`);}
-function clamp(){const vw=innerWidth,vh=innerHeight,sw=W*s,sh=H*s;
- tx=sw<vw?(vw-sw)/2:Math.min(0,Math.max(vw-sw,tx));ty=sh<vh?(vh-sh)/2:Math.min(0,Math.max(vh-sh,ty));}
+function insets(){const d=innerWidth>900;return {L:d?200:0,R:d&&document.body.classList.contains("reading")?Math.min(620,innerWidth):0}}
+function clamp(){const {L,R}=insets(),vw=innerWidth-L-R,vh=innerHeight,sw=W*s,sh=H*s;
+ tx=sw<vw?L+(vw-sw)/2:Math.min(L,Math.max(innerWidth-R-sw,tx));ty=sh<vh?(vh-sh)/2:Math.min(0,Math.max(vh-sh,ty));}
 function fit(){const L=innerWidth>900?200:0,aw=innerWidth-L;minS=Math.min(aw/W,innerHeight/H);return {s:minS,tx:L+(aw-W*minS)/2,ty:(innerHeight-H*minS)/2}}
-function flyTo(t,ms=1100){if(anim)cancelAnimationFrame(anim);if(STILL){s=t.s;tx=t.tx;ty=t.ty;clamp();apply();return}
+function clampT(t){const o={s,tx,ty};s=t.s;tx=t.tx;ty=t.ty;clamp();const r={s,tx,ty};s=o.s;tx=o.tx;ty=o.ty;return r}
+function flyTo(t,ms=1100){if(anim)cancelAnimationFrame(anim);t=clampT(t);if(STILL){s=t.s;tx=t.tx;ty=t.ty;apply();return}
+ if(Math.abs(t.s-s)<1e-4&&Math.hypot(t.tx-tx,t.ty-ty)<1){s=t.s;tx=t.tx;ty=t.ty;apply();return}
  const a={s,tx,ty},t0=performance.now(),e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
  (function step(now){const k=Math.min(1,(now-t0)/ms),q=e(k);s=a.s+(t.s-a.s)*q;tx=a.tx+(t.tx-a.tx)*q;ty=a.ty+(t.ty-a.ty)*q;apply();if(k<1)anim=requestAnimationFrame(step);else{clamp();apply()}})(t0);}
 function focus(p,zoom){if(p.hidden||p.x==null){const f=fit();const panelW=innerWidth>900?Math.min(560,innerWidth*.45):0;flyTo({s:f.s,tx:(innerWidth-panelW-W*f.s)/2,ty:f.ty});return}const panelW=innerWidth>900?Math.min(560,innerWidth*.45):0;const z=Math.max(minS,Math.min(minS*(zoom||p.zoom||1.9),3));
@@ -350,7 +353,7 @@ function arena(list){cancelAnimationFrame(arenaRAF);const A=document.getElementB
 function go(i){cur=(i+P.places.length)%P.places.length;const p=P.places[cur];
  document.querySelectorAll(".spot").forEach(el=>el.classList.toggle("on",+el.dataset.i===cur));
  render(p);panel.classList.add("open");document.body.classList.add("reading");focus(p);document.getElementById("ix").textContent=`${cur+1} / ${P.places.length}`;history.replaceState(null,"","#"+p.id);}
-function closeP(){panel.classList.remove("open");document.body.classList.remove("reading");document.querySelectorAll(".spot").forEach(el=>el.classList.remove("on"));history.replaceState(null,"",location.pathname)}
+function closeP(){panel.classList.remove("open");document.body.classList.remove("reading");flyTo({s,tx,ty},700);document.querySelectorAll(".spot").forEach(el=>el.classList.remove("on"));history.replaceState(null,"",location.pathname)}
 document.getElementById("close").onclick=closeP;
 document.getElementById("next").onclick=()=>go(cur+1);
 document.getElementById("prev").onclick=()=>go(cur<0?P.places.length-1:cur-1);
