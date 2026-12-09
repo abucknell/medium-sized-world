@@ -240,9 +240,9 @@ function build(){P.places.forEach((p,i)=>{if(p.hidden)return;const b=document.cr
 
 // Character list: the three scales, bottom left
 const CAST=[
- {ctl:"arcade joystick + pinball plunger",t:"You start small. Nine creatures, each with a temperament. Click one to find it on the map.",micro:true},
- {ctl:"touchpad + endless rotary encoder",t:"Leap up a scale: weather and ground that push whole populations of micros around, played from a 2.5D map view.",chips:["Artificial Cloud","Wind","Tectonics","Meadow"]},
- {ctl:"dial + heart-rate sensor",t:"The most powerful agents, and the ones players have least agency over: your pulse feeds the sky.",chips:["The Sun","The Moon","The Black Hole"]}];
+ {ctl:"arcade joystick + pinball plunger",t:"Start small. Nine creatures, each has a temperament, dispositions, friends and foes, a home. Click on one to find it on the map.",micro:true},
+ {ctl:"touchpad + endless rotary encoder",t:"Leap up a scale to the medium sized world agent. Clouds, tectonic plates, a meadow... play as a thing which shapes many things.",chips:["Artificial Cloud","Wind","Tectonics","Meadow"]},
+ {ctl:"dial + heart-rate sensor",t:"The largest and most powerful, but also the most removed from the Overworld and its drama. Play as a sun or moon and grow life, cause a drought or disaster, teach poetry or language, or let the world begin again.",chips:["The Sun","The Moon","The Black Hole"]}];
 function buildCast(){const box=document.getElementById("cast"),body=document.getElementById("castbody"),tabs=[...box.querySelectorAll(".tabs button")];
  const show=k=>{tabs.forEach((b,i)=>b.setAttribute("aria-selected",i===k));const c=CAST[k];
   body.innerHTML=`<div class="ctl">${esc(c.ctl)}</div><p>${esc(c.t)}</p>`+(c.micro?`<div class="roster">${(P.runners||[]).map(r=>`<button data-id="${r.id}" title="${esc(r.name)}"><img src="assets/chars/${r.id}.png" alt="${esc(r.name)}"></button>`).join("")}</div>`:`<div class="chips">${c.chips.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`);
