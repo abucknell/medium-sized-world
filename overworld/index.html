@@ -121,6 +121,8 @@ body.reading header{opacity:0}
 #panel .grid.contain-w img{aspect-ratio:2/3;object-fit:contain;background:#f2f2f2}
 #panel .grid.wide img{aspect-ratio:16/9}#panel .grid.wide figure:first-child{grid-column:1/-1}#panel .grid.wide figure:first-child img{aspect-ratio:auto;background:#fff}
 #panel .grid figcaption{margin-top:3px}
+.spot .lab{box-shadow:0 2px 0 var(--ink),0 0 0 5px rgba(255,255,255,.16),0 0 22px 10px rgba(2,14,36,.5)}
+#vp::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 55% 50%,transparent 55%,rgba(0,6,22,.35) 82%,rgba(0,4,16,.7) 100%);z-index:5}
 #panel .grid.cut img[src*="assets/chars/"]{background:radial-gradient(circle at 50% 55%,#2a3f66,#0d1730)}
 .lb img[src*="assets/chars/"]{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px rgba(255,255,255,.9)) drop-shadow(0 0 34px rgba(140,210,255,.8))}
 #panel .gt{font-family:"JetBrains Mono",monospace;font-size:.9em;letter-spacing:.02em}
@@ -193,8 +195,8 @@ body.reading header{opacity:0}
 <div class="lb" id="lb"><img alt=""><video controls playsinline></video><span class="lbn mono"></span></div>
 <div id="coord" class="mono"></div>
 
-<script src="mc.js"></script>
-<script src="places.js"></script>
+<script src="mc.js?v=20261209b"></script>
+<script src="places.js?v=20261209c"></script>
 <script>
 (()=>{
 const P=window.OW_PLACES, vp=document.getElementById("vp"), world=document.getElementById("world"), img=document.getElementById("mapimg");
@@ -421,11 +423,39 @@ function dither(){
  [2,1,0].forEach(k=>{const g=document.createElement("img");g.className="glow g"+k;g.src=`assets/miro/map-glow-${k}.png`;g.alt="";g.width=W;g.height=H;cv.after(g)});
  const mi=new Image();mi.src="assets/miro/map-mask.png";let MW=0,MH=0,MK=null;const MC=3;
  mi.onload=()=>{const mc=document.createElement("canvas");mc.width=MW=mi.width;mc.height=MH=mi.height;const mx=mc.getContext("2d");mx.drawImage(mi,0,0);
-  const md=mx.getImageData(0,0,MW,MH).data;MK=new Uint8Array(MW*MH);for(let i=0;i<MW*MH;i++)MK[i]=md[i*4]>127?1:md[i*4+1]>127?2:0;sync()};
+  const md=mx.getImageData(0,0,MW,MH).data;MK=new Uint8Array(MW*MH);for(let i=0;i<MW*MH;i++)MK[i]=md[i*4]>127?1:md[i*4+1]>127?2:0;shore();sync()};
  function sync(){const w=Math.ceil(innerWidth/PX),h=Math.ceil(innerHeight/PX);
   if(w!==cw||h!==ch){cw=cv.width=w;ch=cv.height=h;id=ctx.createImageData(cw,ch);d=new Uint32Array(id.data.buffer)}
   // the canvas lives in world space but always covers the viewport, so its pixels stay PX screen pixels at any zoom
   cv.style.width=cw*PX/s+"px";cv.style.height=ch*PX/s+"px";cv.style.transform=`translate(${-tx/s}px,${-ty/s}px)`;paint(performance.now())}
+ let LAND=null,DIST=null,COAST=[];
+ function shore(){const N=MW*MH;LAND=new Uint8Array(N);const lab=new Uint8Array(N),q=new Int32Array(N);let h=0,t=0;
+  for(let i=0;i<N;i++)if(MK[i]){lab[i]=MK[i];q[t++]=i}
+  while(h<t){const i=q[h++],x=i%MW,y=(i/MW)|0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=MW||Y>=MH)continue;const j=Y*MW+X;if(!lab[j]){lab[j]=lab[i];q[t++]=j}}}
+  for(let i=0;i<N;i++)LAND[i]=lab[i]===2?1:0;
+  // chamfer distance (in cells) from land, for ocean cells
+  DIST=new Float32Array(N);for(let i=0;i<N;i++)DIST[i]=LAND[i]?0:1e9;
+  const pass=(fw)=>{for(let k=0;k<N;k++){const i=fw?k:N-1-k,x=i%MW,y=(i/MW)|0;let d=DIST[i];if(!d)continue;
+   const nb=fw?[[-1,0,1],[0,-1,1],[-1,-1,1.414],[1,-1,1.414]]:[[1,0,1],[0,1,1],[1,1,1.414],[-1,1,1.414]];
+   for(const [dx,dy,c] of nb){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=MW||Y>=MH)continue;const v=DIST[Y*MW+X]+c;if(v<d)d=v}DIST[i]=d}};
+  pass(true);pass(false);
+  COAST=[];for(let i=0;i<N;i++)if(!LAND[i]&&DIST[i]<=2.5)COAST.push(i);
+  // static overlay: offset dithered drop shadow, calmer darker coastal water, dark cliff rim on south/east edges
+  const SC=2,cw2=MW*SC,ch2=MH*SC,oc=document.createElement("canvas");oc.width=cw2;oc.height=ch2;oc.className="shore";
+  oc.style.cssText=`position:absolute;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;image-rendering:pixelated`;
+  const ox=oc.getContext("2d"),od=ox.createImageData(cw2,ch2),o32=new Uint32Array(od.data.buffer);
+  // shadow field: land shifted down-right, box-blurred
+  const SDX=5,SDY=8;let sh=new Float32Array(N);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const X=x-SDX,Y=y-SDY;if(X>=0&&Y>=0&&LAND[Y*MW+X])sh[y*MW+x]=1}
+  const blur=(a,r)=>{const b=new Float32Array(N);for(let y=0;y<MH;y++){let acc=0;for(let x=-r;x<MW;x++){if(x+r<MW)acc+=a[y*MW+x+r];if(x-r-1>=0)acc-=a[y*MW+x-r-1];if(x>=0)b[y*MW+x]=acc/(2*r+1)}}
+   const c=new Float32Array(N);for(let x=0;x<MW;x++){let acc=0;for(let y=-r;y<MH;y++){if(y+r<MH)acc+=b[(y+r)*MW+x];if(y-r-1>=0)acc-=b[(y-r-1)*MW+x];if(y>=0)c[y*MW+x]=acc/(2*r+1)}}return c};
+  sh=blur(blur(sh,4),4);
+  const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16);
+  const SHC=px(0,6,24,235),CLF=px(6,22,14,230),CLF2=px(10,34,24,170);
+  for(let Y=0;Y<ch2;Y++)for(let X=0;X<cw2;X++){const x=(X/SC)|0,y=(Y/SC)|0,i=y*MW+x,th=BY[(Y&3)*4+(X&3)];
+   if(!LAND[i]){const dd=DIST[i],near=dd<34?Math.pow(1-dd/34,1.6)*.42:0,a=Math.min(.82,sh[i]*.78+near);if(a>th)o32[Y*cw2+X]=SHC}
+   else{let rim=0;for(const [dx,dy,w] of [[0,1,1],[1,1,1],[1,0,.8],[0,2,.6],[1,2,.5],[2,1,.5],[0,3,.35],[2,2,.3]]){const X2=x+dx,Y2=y+dy;if(X2<MW&&Y2<MH&&!LAND[Y2*MW+X2]){rim=Math.max(rim,w)}}
+    if(rim>th*1.05)o32[Y*cw2+X]=rim>.7?CLF:CLF2}}
+  ox.putImageData(od,0,0);img.after(oc)}
  DITH=sync;
  const le=new Uint8Array(new Uint32Array([1]).buffer)[0]===1,px=(r,g,b,a)=>le?((a<<24)|(b<<16)|(g<<8)|r)>>>0:((r<<24)|(g<<16)|(b<<8)|a)>>>0;
  const WAVE=px(120,170,235,170),WAVE2=px(70,110,190,140),GL=px(129,206,132,130),GD=px(40,98,104,150),G2=px(0,35,12,90);
@@ -441,7 +471,7 @@ function dither(){
    for(let gx=0;gx<row.length;gx++){if(row[gx]!=="X")continue;const xx=x0+gx+dx;if(xx<0||xx>=cw)continue;if(T(xx,yy)===want)d[yy*cw+xx]=col}}};
   // ocean
   const wy0=Math.floor(-oy0/WH)-1,wx0=Math.floor(-ox0/WT)-1;
-  for(let ty_=wy0;(ty_*WH+oy0)<ch;ty_++){const off=(ty_&1)*6;for(let tx_=wx0;(tx_*WT+oy0*0+ox0)<cw;tx_++){const r=hash(tx_,ty_);if(r<.35)continue;
+  for(let ty_=wy0;(ty_*WH+oy0)<ch;ty_++){const off=(ty_&1)*6;for(let tx_=wx0;(tx_*WT+oy0*0+ox0)<cw;tx_++){const r=hash(tx_,ty_);if(r<.35)continue;if(DIST){const cx_=tx_*WT+off+ox0+5,cy_=ty_*WH+oy0+3,u=Math.floor(((cx_+.5)*PX-tx)/s/MC),v=Math.floor(((cy_+.5)*PX-ty)/s/MC);if(u>=0&&v>=0&&u<MW&&v<MH){const dd=DIST[v*MW+u];if(dd<4)continue;if(r<.35+.5*Math.max(0,1-dd/40))continue}}
    const ph=(tick+(r*8|0))%8,sx=[0,1,2,2,1,0,-1,-1][ph];
    draw(WV,tx_*WT+off+ox0+2+sx,ty_*WH+oy0+2+(ph>3?1:0),1,r>.8?WAVE2:WAVE,0)}}
   // grass, everywhere on land
@@ -450,6 +480,11 @@ function dither(){
    const cx=tx_*GT+off+ox0,cy=ty_*GH+oy0;const gust=Math.sin((tx_*GT)*.02+(ty_*GH)*.008-t*2.2)>.5;
    const sh=gust?((tick+(r*4|0))&1)*(r>.7?-1:1):((tick+(r*97|0))%23===0?1:0);
    const dark=r>.78;draw([GR[0],GR[1]],cx,cy,2,dark?GD:GL,sh);draw(['',  '',GR[2]],cx,cy,2,GD,0);if(cy+3<ch&&cx+2<cw&&cx>=0&&T(cx+2,cy+3)===2)d[(cy+3)*cw+cx+2]=G2}}
+  // pixel foam: coastal cells flicker white in slow travelling swells
+  if(COAST.length){const cs=MC*s/PX,bs=Math.max(1,Math.round(cs*.6)),F1=px(255,255,255,235),F2=px(205,232,255,170);
+   for(let k=0;k<COAST.length;k++){const i=COAST[k],u=i%MW,v=(i/MW)|0,X=Math.floor((u*MC*s+tx)/PX),Y=Math.floor((v*MC*s+ty)/PX);if(X<-bs||Y<-bs||X>=cw||Y>=ch)continue;
+    const r=hash(u+31,v+77),dd=DIST[i],w=Math.sin(t*1.3+u*.13+v*.09+r*2.5)*.5+.5,on=dd<=1.5?w*.8+r*.35>.62:w*.6+r*.3>.72;if(!on)continue;
+    const col=dd<=1.5?F1:F2;for(let yy=Y;yy<Y+bs;yy++){if(yy<0||yy>=ch)continue;for(let xx=X;xx<X+bs;xx++){if(xx>=0&&xx<cw)d[yy*cw+xx]=col}}}}
   ctx.putImageData(id,0,0)}
  requestAnimationFrame(frame)}
 

@@ -157,7 +157,7 @@ window.OW_PLACES={places:[
  tags:["MUNCH Triennale, Oslo","National Taiwan Museum of Fine Arts","Canyon, New York","Bergen Assembly","LUMA Arles","Forthcoming: Guggenheim Abu Dhabi · V&A"],
  links:[{t:"alicebucknell.com",href:"https://alicebucknell.com"}]
 },
-{id:"coyote-time",code:"↗",group:"Neighboring worlds",name:"Coyote Time",kind:"Neighboring world",x:94,y:93,far:true,
+{id:"coyote-time",code:"↗",group:"Neighboring worlds",name:"Coyote Time",kind:"Neighboring world",x:94,y:84,far:true,
  lede:"A gig worker delivers a package to St Louis's City Museum, and the night never ends.",
  videos:[{src:"assets/video/coyote-time-ct2.mp4",poster:"assets/video/ct2-poster.jpg",long:true,cap:"Coyote Time, 3-minute excerpt"}],
  body:["A pixel-art adventure game commissioned by the Counterpublic Triennial (2026). Named after the grace period in platformers, it uses 'C time', sideways time, to explore alternative timelines, unstable archives, the slow violence of civic mismanagement, ecological grief, lost histories of the games industry, and love as a counterweight. Six to seven hours long, made by a team of six."],
