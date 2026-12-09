@@ -72,7 +72,7 @@ window.OW_PLACES={places:[
 },
 {id:"tutorial",code:"10",group:"The game",name:"Tutorial",kind:"Onboarding · Tutorial V2",hidden:true,
  lede:"Your first minutes in OVERWORLD: a talking moon teaches you to move, then to change bodies.",
- video:{src:"assets/video/tutorial-v2-web.mp4",poster:"assets/video/tutorial-v2-web-poster.jpg",long:true,cap:"Tutorial V2 pass, 4 December (Victor Meas)"},
+ video:{src:"assets/video/tutorial-v2-web.mp4",poster:"assets/dev/tutorial-8.jpg",long:true,cap:"Tutorial V2 pass, 4 December (Victor Meas)"},
  body:["Victor Meas (Gucci) is building the Tutorial V2 pass for the December playtest. A first-time visitor wakes in a starfield, and a smiling Moon guides them out of the darkness. The Moon teaches the controller one step at a time: move with the left joystick ('Try using the left joystick to move around!'), jump with A, call to other creatures with the left bumper, then 'Get ready to change bodies! Hold the left trigger.'","After the player takes control of the banana, the camera pans 'over to the outer edge of the tutorial space, where a World Leak happens': the first anomaly, and the hand-off into the main game. Alice has proposed a 'mood ring portal' as the threshold, after Studio Nick Verstand's Aura."],
  images:[{src:"assets/dev/tutorial-8.jpg",cap:"The moon guide"},{src:"assets/dev/tutorial-25.jpg",cap:"'Try using the left joystick to move around!'"},{src:"assets/dev/tutorial-70.jpg",cap:"'Get ready to change bodies! Hold the left trigger.'"},{src:"assets/dev/tutorial-45.jpg",cap:"Body swap in progress"}],
  tags:["Moon guide","Move, jump, call, swap bodies","World Leak as hand-off","December playtest"]
