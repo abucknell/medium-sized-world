@@ -178,7 +178,7 @@ const STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let W=0,H=0,s=1,tx=0,ty=0,minS=.1,anim=null;
 
-function apply(){world.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+function apply(){world.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;if(DITH)DITH();
  const inv=1/s;document.querySelectorAll(".spot").forEach(el=>el.style.transform=`translate(-50%,-50%) scale(${Math.min(inv*1.0,6)})`);
  const c=document.getElementById("castle");if(c)c.style.setProperty("--cw",`${Math.max(34,Math.min(50*inv,190))}px`);
  world.style.setProperty("--rw",`${Math.max(34,Math.min(42*inv,150))}px`);}
@@ -351,40 +351,45 @@ document.getElementById("zin").onclick=()=>zoomAt(1.4,innerWidth/2,innerHeight/2
 document.getElementById("zout").onclick=()=>zoomAt(1/1.4,innerWidth/2,innerHeight/2);
 addEventListener("resize",()=>{fit();clamp();apply()});
 
-/* animated pixel tiles: ocean waves + shuddering grass */
+/* animated pixel tiles: ocean waves + shuddering grass, drawn at a fixed on-screen pixel size */
+let DITH=null;
 function dither(){
- const C=3,M=1200,cw=Math.round((W+2*M)/C),ch=Math.round((H+2*M)/C),off=Math.round(M/C);
- const cv=document.createElement("canvas");cv.id="dith";cv.width=cw;cv.height=ch;
- cv.style.cssText=`position:absolute;left:${-off*C}px;top:${-off*C}px;width:${cw*C}px;height:${ch*C}px;pointer-events:none;image-rendering:pixelated`;
- img.after(cv);const ctx=cv.getContext("2d"),id=ctx.createImageData(cw,ch),d=new Uint32Array(id.data.buffer);
- const mi=new Image();mi.src="assets/miro/map-mask.png";
- mi.onload=()=>{
-  const mc=document.createElement("canvas");mc.width=mi.width;mc.height=mi.height;const mx=mc.getContext("2d");mx.drawImage(mi,0,0);
-  const md=mx.getImageData(0,0,mi.width,mi.height).data,T=new Uint8Array(cw*ch);
-  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const u=x-off,v=y-off;let t=1;
-   if(u>=0&&v>=0&&u<mi.width&&v<mi.height){const k=(v*mi.width+u)*4;t=md[k]>127?1:md[k+1]>127?2:0}T[y*cw+x]=t}
-  const le=new Uint8Array(new Uint32Array([1]).buffer)[0]===1,px=(r,g,b,a)=>le?((a<<24)|(b<<16)|(g<<8)|r)>>>0:((r<<24)|(g<<16)|(b<<8)|a)>>>0;
-  const WAVE=px(110,160,230,150),WAVE2=px(60,100,180,120),G1=px(175,255,150,95),G2=px(0,35,12,90);
-  const hash=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967296};
-  // wave glyph (8x3) and grass tuft (5x3), drawn into 12x8 and 7x6 cell tiles
-  const WV=["..XX....",".X..X..X","X....XX."],GR=[".X.X.","XX.X.","X.XXX"];
-  const WT=12,WH=8,GT=7,GH=6;
-  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let last=0;
-  function put(i,c){d[i]=c}
-  function frame(now){
-   if(!still)requestAnimationFrame(frame);
-   if(document.hidden||now-last<160)return;last=now;const t=now/1000,tick=Math.floor(t*6.25);d.fill(0);
-   // ocean
-   for(let ty=0;ty*WH<ch;ty++){const ox=(ty&1)*6;for(let tx=-1;tx*WT<cw;tx++){const r=hash(tx,ty);if(r<.3)continue;
-    const ph=(tick+(r*8|0))%8,sx=[0,1,2,2,1,0,-1,-1][ph],x0=tx*WT+ox+2+sx,y0=ty*WH+2+(ph>3?1:0),col=r>.8?WAVE2:WAVE;
-    for(let gy=0;gy<3;gy++){const row=WV[gy],yy=y0+gy;if(yy<0||yy>=ch)continue;for(let gx=0;gx<8;gx++){if(row[gx]!=="X")continue;const xx=x0+gx;if(xx<0||xx>=cw)continue;const i=yy*cw+xx;if(T[i]===1)put(i,col)}}}}
-   // grass
-   for(let ty=0;ty*GH<ch;ty++){const ox=(ty&1)*3;for(let tx=-1;tx*GT<cw;tx++){const r=hash(tx+999,ty);if(r<.58)continue;
-    const cx=tx*GT+ox+1,cy=ty*GH+1;const ci=Math.min(ch-1,cy+2)*cw+Math.min(cw-1,Math.max(0,cx+2));if(T[ci]!==2)continue;
-    const gust=Math.sin(cx*.03+cy*.012-t*2.2)>.55,sh=gust?((tick+(r*4|0))&1)*((r>.7)?-1:1):((tick+(r*97|0))%23===0?1:0);
-    for(let gy=0;gy<3;gy++){const row=GR[gy],yy=cy+gy,dx=gy===0?sh:0;for(let gx=0;gx<5;gx++){if(row[gx]!=="X")continue;const xx=cx+gx+dx,i=yy*cw+xx;if(T[i]===2)put(i,G1);const j=(yy+1)*cw+xx;if(gy===2&&T[j]===2)put(j,G2)}}}}
-   ctx.putImageData(id,0,0)}
-  requestAnimationFrame(frame)}}
+ const PX=2,cv=document.createElement("canvas");cv.id="dith";
+ cv.style.cssText="position:absolute;left:0;top:0;pointer-events:none;image-rendering:pixelated;transform-origin:0 0";
+ img.after(cv);const ctx=cv.getContext("2d");let id=null,d=null,cw=0,ch=0;
+ const mi=new Image();mi.src="assets/miro/map-mask.png";let MW=0,MH=0,MK=null;const MC=3;
+ mi.onload=()=>{const mc=document.createElement("canvas");mc.width=MW=mi.width;mc.height=MH=mi.height;const mx=mc.getContext("2d");mx.drawImage(mi,0,0);
+  const md=mx.getImageData(0,0,MW,MH).data;MK=new Uint8Array(MW*MH);for(let i=0;i<MW*MH;i++)MK[i]=md[i*4]>127?1:md[i*4+1]>127?2:0;sync()};
+ function sync(){const w=Math.ceil(innerWidth/PX),h=Math.ceil(innerHeight/PX);
+  if(w!==cw||h!==ch){cw=cv.width=w;ch=cv.height=h;id=ctx.createImageData(cw,ch);d=new Uint32Array(id.data.buffer)}
+  // the canvas lives in world space but always covers the viewport, so its pixels stay PX screen pixels at any zoom
+  cv.style.width=cw*PX/s+"px";cv.style.height=ch*PX/s+"px";cv.style.transform=`translate(${-tx/s}px,${-ty/s}px)`;paint(performance.now())}
+ DITH=sync;
+ const le=new Uint8Array(new Uint32Array([1]).buffer)[0]===1,px=(r,g,b,a)=>le?((a<<24)|(b<<16)|(g<<8)|r)>>>0:((r<<24)|(g<<16)|(b<<8)|a)>>>0;
+ const WAVE=px(120,170,235,170),WAVE2=px(70,110,190,140),G1=px(180,255,150,105),G2=px(0,35,12,90);
+ const hash=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967296};
+ const WV=["..XX....",".X..X..X","X....XX."],GR=[".X.X.","XX.X.","X.XXX"];const WT=12,WH=7,GT=8,GH=6;
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let last=0;
+ const T=(x,y)=>{const u=Math.floor(((x+.5)*PX-tx)/s/MC),v=Math.floor(((y+.5)*PX-ty)/s/MC);if(u<0||v<0||u>=MW||v>=MH)return 1;return MK[v*MW+u]};
+ function frame(now){if(!still)requestAnimationFrame(frame);if(document.hidden||now-last<170)return;paint(now)}
+ function paint(now){if(!MK||!d)return;last=now;const t=now/1000,tick=Math.floor(t*6);d.fill(0);
+  // anchor tiles to the map so they pan with it, but keep their on-screen size fixed
+  const ox0=Math.round(tx/PX),oy0=Math.round(ty/PX);
+  const draw=(G,x0,y0,want,col,dx0)=>{for(let gy=0;gy<G.length;gy++){const yy=y0+gy;if(yy<0||yy>=ch)continue;const row=G[gy],dx=gy===0?dx0:0;
+   for(let gx=0;gx<row.length;gx++){if(row[gx]!=="X")continue;const xx=x0+gx+dx;if(xx<0||xx>=cw)continue;if(T(xx,yy)===want)d[yy*cw+xx]=col}}};
+  // ocean
+  const wy0=Math.floor(-oy0/WH)-1,wx0=Math.floor(-ox0/WT)-1;
+  for(let ty_=wy0;(ty_*WH+oy0)<ch;ty_++){const off=(ty_&1)*6;for(let tx_=wx0;(tx_*WT+oy0*0+ox0)<cw;tx_++){const r=hash(tx_,ty_);if(r<.35)continue;
+   const ph=(tick+(r*8|0))%8,sx=[0,1,2,2,1,0,-1,-1][ph];
+   draw(WV,tx_*WT+off+ox0+2+sx,ty_*WH+oy0+2+(ph>3?1:0),1,r>.8?WAVE2:WAVE,0)}}
+  // grass, everywhere on land
+  const gy0=Math.floor(-oy0/GH)-1,gx0=Math.floor(-ox0/GT)-1;
+  for(let ty_=gy0;(ty_*GH+oy0)<ch;ty_++){const off=(ty_&1)*4;for(let tx_=gx0;(tx_*GT+ox0)<cw;tx_++){const r=hash(tx_+999,ty_);if(r<.5)continue;
+   const cx=tx_*GT+off+ox0,cy=ty_*GH+oy0;const gust=Math.sin((tx_*GT)*.02+(ty_*GH)*.008-t*2.2)>.5;
+   const sh=gust?((tick+(r*4|0))&1)*(r>.7?-1:1):((tick+(r*97|0))%23===0?1:0);
+   draw(GR,cx,cy,2,G1,sh);if(cy+3<ch&&cx+2<cw&&cx>=0&&T(cx+2,cy+3)===2)d[(cy+3)*cw+cx+2]=G2}}
+  ctx.putImageData(id,0,0)}
+ requestAnimationFrame(frame)}
 
 function start(){W=img.naturalWidth;H=img.naturalHeight;world.style.width=W+"px";world.style.height=H+"px";dither();const f=fit();s=f.s;tx=f.tx;ty=f.ty;apply();build();apply();
  const h=location.hash.slice(1),k=P.places.findIndex(p=>p.id===h);if(k>=0)setTimeout(()=>go(k),400);}
