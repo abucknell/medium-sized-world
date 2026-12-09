@@ -121,6 +121,8 @@ body.reading header{opacity:0}
 #panel .grid.contain-w img{aspect-ratio:2/3;object-fit:contain;background:#f2f2f2}
 #panel .grid.wide img{aspect-ratio:16/9}#panel .grid.wide figure:first-child{grid-column:1/-1}#panel .grid.wide figure:first-child img{aspect-ratio:auto;background:#fff}
 #panel .grid figcaption{margin-top:3px}
+#panel{background:linear-gradient(180deg,color-mix(in srgb,var(--tint,#fff) 30%,#fff) 0%,color-mix(in srgb,var(--tint,#fff) 16%,#fff) 55%,color-mix(in srgb,var(--tint,#fff) 24%,#fff) 100%);transition:transform .45s cubic-bezier(.2,.8,.2,1),background-color .6s}
+#panel .x{background:color-mix(in srgb,var(--tint,#fff) 12%,#fff)}
 #panel.brkmode{padding:0;overflow:hidden;background:#04101f}
 #panel.brkmode .x{position:absolute;right:24px;top:22px;float:none;z-index:3}
 #panel .brkfull{position:absolute;inset:0;background-size:cover;background-position:58% 62%;transform:scale(1);display:flex;align-items:center}
@@ -201,7 +203,7 @@ body.reading header{opacity:0}
 <div id="coord" class="mono"></div>
 
 <script src="mc.js?v=20261209b"></script>
-<script src="places.js?v=20261209d"></script>
+<script src="places.js?v=20261209f"></script>
 <script>
 (()=>{
 const P=window.OW_PLACES, vp=document.getElementById("vp"), world=document.getElementById("world"), img=document.getElementById("mapimg");
@@ -349,7 +351,15 @@ function render(p){const im=p.images||[];
  ${p.residents?`<h3>Who lives here</h3><div class="grid res">${p.residents.map(k=>RES[k]).filter(Boolean).map(r=>fig(r.src,r.n)).join("")}</div>`:""}`;
  pc.querySelectorAll("img[data-zoom],video").forEach(i=>{if(i.tagName==="IMG"||!i.controls){i.style.cursor="zoom-in";i.onclick=()=>lbOpen(i)}else i.addEventListener("dblclick",e=>{e.preventDefault();lbOpen(i)})});
  pc.querySelectorAll(".grid.car").forEach(g=>{const w=document.createElement("div");w.className="carw";g.before(w);w.append(g);for(const [c,t,d] of [["cp","‹",-1],["cn","›",1]]){const b=document.createElement("button");b.className=c;b.textContent=t;b.setAttribute("aria-label",d<0?"Previous images":"Next images");b.onclick=()=>g.scrollBy({left:d*g.clientWidth*.92,behavior:"smooth"});w.append(b)}});
- arena(p.bubbles);panel.scrollTop=0;}
+ arena(p.bubbles);panel.scrollTop=0;tint(p);}
+// tint each card's background with the average color of its lead image
+const TC={};function tint(p){panel.style.removeProperty("--tint");if(p.brk)return;
+ const src=(p.images&&p.images[0]&&p.images[0].src)||(p.video&&p.video.poster)||(p.videos&&p.videos[0]&&p.videos[0].poster)||(p.pre&&p.pre[0]&&p.pre[0].images&&p.pre[0].images[0].src)||(p.sections&&p.sections.find(x=>x.images)?.images[0].src);
+ const set=c=>{if(P.places[cur]===p)panel.style.setProperty("--tint",c)};
+ if(p.accent&&p.accent!=="rainbow"&&!src){set(p.accent);return}if(!src)return;if(TC[src]){set(TC[src]);return}
+ const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=24;const x=c.getContext("2d");x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,n=0;
+  for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);const w=.25+(mx-mn)/255;r+=d[i]*w;g+=d[i+1]*w;b+=d[i+2]*w;n+=w}
+  if(!n)return;TC[src]=`rgb(${r/n|0},${g/n|0},${b/n|0})`;set(TC[src])}catch(_){}};im.src=src}
 let arenaRAF=0;
 function arena(list){cancelAnimationFrame(arenaRAF);const A=document.getElementById("arena");if(!A||!list)return;const card=document.getElementById("pcard");
  const W=()=>A.clientWidth,H=()=>A.clientHeight;
