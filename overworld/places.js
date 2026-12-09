@@ -92,10 +92,11 @@ window.OW_PLACES={places:[
  images:[{src:"assets/renders/worldslop-machine.jpg",cap:"The Worldslop machine: a casino slot machine for generating worlds (render)"}],videos:[{src:"assets/video/slot-machine.mp4",cap:"Slot machine reels, animation test"}],
  tags:["Custom controller","Unity","Gaussian splats","Nephila, Paris","PAN research collaboration","In-game alphabet with Bye Bye Binary"]
 },
-{id:"tidepool",accent:"rainbow",code:"14",group:"The game",frame:{src:"assets/tidepool/",cap:"The worlding tidepool, a toon-shaded sketch. Click the water to drop a pebble."},name:"The worlding tidepool",kind:"A world within a world",hidden:true,
+{id:"tidepool",accent:"rainbow",code:"14",group:"The game",name:"The worlding tidepool",kind:"A world within a world",hidden:true,
  lede:"Every creature of the Worldslop machine lives in a worlding tidepool: a world within the world.",
  body:["The tidepool can be visited online and transformed by agents, and what happens there changes the gameplay in the room in real time.","This enables what Bucknell calls asynchronous multiplayer: a new game typology for hybrid play across time zones, physical locations and scales. You don't have to be in the room, or awake at the same hour, to be playing the same Overworld."],
- images:[{src:"assets/dev/nephila_1.jpg",cap:"Nephila's swarm tool: a grid of generated worlds"},{src:"assets/dev/nephila_2.jpg",cap:"Nephila: viewing a single world"}],
+ images:[{src:"assets/riso/tidepool-yachats.jpg",cap:"Tide pool, Yachats, Oregon"},{src:"assets/riso/tidepool-san_simeon.jpg",cap:"Tide pool, San Simeon, California"},{src:"assets/riso/tidepool-anemones.jpg",cap:"Anemones in a tide pool. Photos: Little Mountain 5 (CC BY-SA 4.0), NOAA Photo Library (public domain), Brocken Inaglory (CC BY-SA 3.0)"}],grid:"riso",
+ sections:[{h:"With Nephila",grid:"",images:[{src:"assets/dev/nephila_1.jpg",cap:"Nephila's swarm tool: a grid of generated worlds"},{src:"assets/dev/nephila_2.jpg",cap:"Nephila: viewing a single world"}]}],
  tags:["Asynchronous multiplayer","Online + in the room","Live link to gameplay","With Nephila"]
 },
 {id:"simulation",code:"15",group:"The game",name:"Simulation architecture",kind:"The engine under the map",hidden:true,
